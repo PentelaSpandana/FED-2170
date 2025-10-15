@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Exam Result Table</title>
+<style>
+  table {
+    border-collapse: collapse; /* Merges the borders of adjacent cells */
+    width: 500px; /* Adjust as needed */
+    text-align: center;
+    margin: 20px; /* Optional: adds some space around the table */
+  }
+  th, td {
+    border: 1px solid rgb(216, 62, 62);
+    padding: 8px;
+  }
+  .bold-text {
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>exam result</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" class="bold-text">student</th>
+      <th colspan="2" class="bold-text">marks</th>
+    </tr>
+    <tr>
+      <th class="bold-text">math</th>
+      <th class="bold-text">physics</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="bold-text">ravi</td>
+      <td>90</td>
+      <td>85</td>
+    </tr>
+    <tr>
+      <td class="bold-text">anu</td>
+      <td>88</td>
+      <td>92</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

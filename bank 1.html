@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo Online Bank System (Single-file)</title>
+  <style>
+    /* Simple responsive styling */
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#6ee7b7; --muted:#94a3b8; --danger:#ff6b6b;
+      --glass: rgba(255,255,255,0.03);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071227 0%, #061627 100%);color:#e6eef6}
+    .wrap{max-width:1000px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{margin:0;font-size:20px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 24px rgba(2,6,23,0.6);margin-top:18px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .panel{padding:14px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    input,select,button,textarea{font:inherit;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;outline:none}
+    button{cursor:pointer;background:linear-gradient(90deg,rgba(110,231,183,0.12),rgba(110,231,183,0.08));border:1px solid rgba(110,231,183,0.12)}
+    .muted{color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .small{font-size:13px;padding:6px 8px;border-radius:8px}
+    .danger{background:linear-gradient(90deg, rgba(255,107,107,0.07), rgba(255,107,107,0.03)); border:1px solid rgba(255,107,107,0.08)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left;font-size:14px}
+    .center{text-align:center}
+    .info-row{display:flex;gap:12px;flex-wrap:wrap}
+    .kbd{background:#071729;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);font-family:monospace}
+    footer{margin-top:20px;color:var(--muted);font-size:13px}
+    @media (max-width:900px){ .grid{grid-template-columns:1fr} .wrap{padding:12px} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Demo Online Bank System — Single-file</h1>
+        <div class="muted">Not for production — demo only</div>
+      </div>
+      <div class="actions" id="top-actions">
+        <button id="seed-btn" class="small">Seed Demo Data</button>
+        <button id="clear-btn" class="small danger">Clear Demo Data</button>
+        <button id="export-btn" class="small">Export CSV</button>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="grid">
+        <!-- Left: Auth or Dashboard -->
+        <div id="main-panel" class="panel">
+          <!-- Auth views are swapped via JS -->
+          <div id="welcome">
+            <h2>Welcome</h2>
+            <p class="muted">Register an account or log in to see the demo bank dashboard (client-side only).</p>
+            <div style="margin-top:12px" class="actions">
+              <button id="show-register" class="small">Register</button>
+              <button id="show-login" class="small">Login</button>
+            </div>
+          </div>
+
+          <div id="register" style="display:none">
+            <h2>Create Account</h2>
+            <div class="muted">We hash passwords here only to demonstrate; this is still not secure.</div>
+            <div style="margin-top:12px">
+              <label>Full name</label><br>
+              <input id="reg-name" placeholder="Asha Kumar" />
+            </div>
+            <div style="margin-top:8px">
+              <label>Email</label><br>
+              <input id="reg-email" type="email" placeholder="you@example.com" />
+            </div>
+            <div style="margin-top:8px">
+              <label>Password</label><br>
+              <input id="reg-pass" type="password" placeholder="Choose a password" />
+            </div>
+            <div style="margin-top:12px" class="actions">
+              <button id="do-register" class="small">Create</button>
+              <button id="reg-back" class="small">Back</button>
+            </div>
+            <div id="reg-msg" class="muted" style="margin-top:10px"></div>
+          </div>
+
+          <div id="login" style="display:none">
+            <h2>Login</h2>
+            <div style="margin-top:8px">
+              <label>Email</label><br>
+              <input id="login-email" placeholder="you@example.com" />
+            </div>
+            <div style="margin-top:8px">
+              <label>Password</label><br>
+              <input id="login-pass" type="password" />
+            </div>
+            <div style="margin-top:12px" class="actions">
+              <button id="do-login" class="small">Login</button>
+              <button id="login-back" class="small">Back</button>
+            </div>
+            <div id="login-msg" class="muted" style="margin-top:10px"></div>
+          </div>
+
+          <div id="dashboard" style="display:none">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div>
+                <h2 id="dash-name">Hello, user</h2>
+                <div class="muted">Acct: <span id="dash-acct" class="kbd">---</span></div>
+              </div>
+              <div class="center">
+                <div class="muted">Balance</div>
+                <div style="font-size:22px;margin-top:6px" id="dash-balance">₹0.00</div>
+                <div style="margin-top:8px" class="actions">
+                  <button id="logout" class="small danger">Logout</button>
+                </div>
+              </div>
+            </div>
+
+            <hr style="margin:12px 0;border:none;border-top:1px dashed rgba(255,255,255,0.04)">
+
+            <h3>Make a Transfer</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="t-to" placeholder="Recipient account number" />
+              <input id="t-amount" placeholder="Amount (e.g., 500)" />
+              <input id="t-note" placeholder="Note (optional)" />
+              <button id="t-send" class="small">Send</button>
+              <button id="t-self" class="small">To my other demo acct</button>
+            </div>
+            <div id="t-msg" class="muted" style="margin-top:8px"></div>
+
+            <hr style="margin:12px 0;border:none;border-top:1px dashed rgba(255,255,255,0.04)">
+
+            <h3>Recent Transactions</h3>
+            <div id="tx-table" style="max-height:260px;overflow:auto"></div>
+          </div>
+        </div>
+
+        <!-- Right: Info & Tools -->
+        <aside id="side-panel" class="panel">
+          <h3>Tools & Info</h3>
+          <div class="muted">Quick actions for the demo environment.</div>
+
+          <div style="margin-top:12px">
+            <button id="show-seed" class="small">Seed Demo Data (duplicate of top)</button>
+            <button id="show-clear" class="small danger">Clear All Demo Data</button>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Security note</h4>
+            <div class="muted" style="font-size:13px">
+              This demo stores all data in the browser's <code>localStorage</code>. Do not use real credentials or real money. For production, use server-side auth, HTTPS, session management, and follow OWASP guidance.
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Quick seed users</h4>
+            <div class="muted">You can seed two demo users that can transfer between each other.</div>
+            <div style="margin-top:8px" class="actions">
+              <button id="seed1" class="small">Seed Sample Users</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Debug</h4>
+            <div class="muted">LocalStorage keys: <code>demo_bank_users</code>, <code>demo_bank_txs</code></div>
+            <div style="margin-top:8px">
+              <button id="show-storage" class="small">Show Storage (console)</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <footer class="muted">Built as a single-file demo. Not for production. Need custom features? Ask me!</footer>
+  </div>
+
+  <script>
+  /* Single-file demo bank system
+     - Users stored in localStorage under key 'demo_bank_users'
+     - Transactions stored under key 'demo_bank_txs'
+     - Passwords hashed with SHA-256 (client-side) then stored — still not secure
+  */
+
+  // ---------- Utility helpers ----------
+  function $(id){return document.getElementById(id)}
+  function nowISO(){return new Date().toISOString()}
+  function moneyFmt(n){ return "₹" + Number(n).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}) }
+
+  // Async SHA-256 hashing for demo (browser SubtleCrypto)
+  async function hashText(msg){
+    const enc = new TextEncoder();
+    const data = enc.encode(msg);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    // convert to hex
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+
+  // localStorage wrappers
+  const USR_KEY = 'demo_bank_users', TX_KEY='demo_bank_txs', SESSION_KEY='demo_bank_session';
+  function loadUsers(){ try{ return JSON.parse(localStorage.getItem(USR_KEY) || '{}') }catch(e){return {}} }
+  function saveUsers(u){ localStorage.setItem(USR_KEY, JSON.stringify(u)) }
+  function loadTxs(){ try{ return JSON.parse(localStorage.getItem(TX_KEY) || '[]') }catch(e){return []} }
+  function saveTxs(t){ localStorage.setItem(TX_KEY, JSON.stringify(t)) }
+  function saveSession(email){ localStorage.setItem(SESSION_KEY, JSON.stringify({email, ts:nowISO()})) }
+  function clearSession(){ localStorage.removeItem(SESSION_KEY) }
+  function getSession(){ try{return JSON.parse(localStorage.getItem(SESSION_KEY))}catch(e){return null} }
+
+  function genAccountNumber(){
+    // Simple pseudo IBAN-like random string for demo
+    const r = Math.floor(Math.random()*9e11).toString().padStart(12,'0');
+    return 'DBS' + r; // Demo Bank System
+  }
+
+  // ---------- UI wiring ----------
+  const showRegisterBtn = $('show-register'), showLoginBtn = $('show-login');
+  const regView = $('register'), loginView = $('login'), welcomeView = $('welcome'), dashView = $('dashboard');
+  const seedBtn = $('seed-btn'), clearBtn = $('clear-btn'), exportBtn = $('export-btn'), seed1Btn = $('seed1');
+  const showSeed = $('show-seed'), showClear = $('show-clear');
+
+  showRegisterBtn.onclick = ()=> swapTo('register')
+  showLoginBtn.onclick = ()=> swapTo('login')
+
+  $('reg-back').onclick = ()=> swapTo('welcome')
+  $('login-back').onclick = ()=> swapTo('welcome')
+
+  $('do-register').onclick = doRegister
+  $('do-login').onclick = doLogin
+  $('logout').onclick = doLogout
+
+  $('seed-btn').onclick = seedDemo
+  $('seed1').onclick = seedDemo
+  $('show-seed').onclick = seedDemo
+
+  $('clear-btn').onclick = clearAllData
+  $('show-clear').onclick = clearAllData
+
+  $('show-storage').onclick = ()=> { console.log('users', loadUsers()); console.log('txs', loadTxs()); alert('Storage dumped to console.') }
+  $('export-btn').onclick = exportCSV
+
+  $('t-send').onclick = sendTransfer
+  $('t-self').onclick = quickTransferToMyOtherAccount
+
+  swapTo('welcome')
+  renderSessionIfExists()
+
+  // ---------- core functions ----------
+  function swapTo(view){
+    welcomeView.style.display='none'; regView.style.display='none'; loginView.style.display='none'; dashView.style.display='none';
+    if(view==='welcome') welcomeView.style.display='block';
+    if(view==='register') regView.style.display='block';
+    if(view==='login') loginView.style.display='block';
+    if(view==='dashboard') dashView.style.display='block';
+    // clear messages
+    $('reg-msg').textContent=''; $('login-msg').textContent=''; $('t-msg').textContent='';
+  }
+
+  async function doRegister(){
+    const name = $('reg-name').value.trim();
+    const email = $('reg-email').value.trim().toLowerCase();
+    const pass = $('reg-pass').value;
+    if(!name || !email || !pass){ $('reg-msg').textContent='Please fill name, email and password'; return }
+    const users = loadUsers();
+    if(users[email]){ $('reg-msg').textContent='An account with this email already exists.'; return }
+    const pwHash = await hashText(pass);
+    const acct = genAccountNumber();
+    users[email]={ name, email, pwHash, acct, balance: 5000 + Math.floor(Math.random()*5000) }; // seed some balance
+    saveUsers(users);
+    $('reg-msg').textContent = 'Account created. Logging you in...';
+    // auto-login
+    saveSession(email);
+    renderDashboardFor(email);
+    swapTo('dashboard');
+  }
+
+  async function doLogin(){
+    const email = $('login-email').value.trim().toLowerCase();
+    const pass = $('login-pass').value;
+    const users = loadUsers();
+    if(!users[email]){ $('login-msg').textContent='No account found'; return }
+    const pwHash = await hashText(pass);
+    if(pwHash !== users[email].pwHash){ $('login-msg').textContent='Incorrect password'; return }
+    saveSession(email);
+    renderDashboardFor(email);
+    swapTo('dashboard');
+  }
+
+  function doLogout(){
+    clearSession();
+    swapTo('welcome');
+  }
+
+  function renderSessionIfExists(){
+    const s = getSession();
+    if(s && s.email){
+      const users = loadUsers();
+      if(users[s.email]){ renderDashboardFor(s.email); swapTo('dashboard'); return }
+    }
+    swapTo('welcome');
+  }
+
+  function renderDashboardFor(email){
+    const users = loadUsers();
+    const u = users[email];
+    if(!u){ doLogout(); return }
+    $('dash-name').textContent = 'Hello, ' + u.name.split(' ')[0];
+    $('dash-acct').textContent = u.acct;
+    $('dash-balance').textContent = moneyFmt(u.balance || 0);
+    renderTxTableFor(u.acct);
+  }
+
+  // ---------- transactions ----------
+  function recordTx({from, to, amount, note}){
+    const txs = loadTxs();
+    txs.unshift({ id: 'tx_' + Math.random().toString(36).slice(2,9), from, to, amount: Number(amount), note:note||'', ts: nowISO() });
+    saveTxs(txs);
+  }
+
+  function renderTxTableFor(acct){
+    const txs = loadTxs();
+    // filter transactions where from or to matches account
+    const show = txs.filter(t => t.from===acct || t.to===acct);
+    const container = $('tx-table');
+    if(show.length===0){ container.innerHTML = '<div class="muted">No transactions yet.</div>'; return }
+    let html = '<table><thead><tr><th>When</th><th>Direction</th><th>Other</th><th>Amount</th><th>Note</th></tr></thead><tbody>';
+    for(const t of show.slice(0,200)){
+      const when = new Date(t.ts).toLocaleString();
+      const dir = (t.to===acct) ? '<span style="color:var(--accent)">IN</span>' : '<span style="color:var(--danger)">OUT</span>';
+      const other = (t.to===acct) ? t.from : t.to;
+      html += `<tr><td>${when}</td><td>${dir}</td><td><span class="kbd">${other}</span></td><td>${moneyFmt(t.amount)}</td><td>${t.note||''}</td></tr>`;
+    }
+    html += '</tbody></table>';
+    container.innerHTML = html;
+  }
+
+  function findUserByAcct(acct){
+    const users = loadUsers();
+    return Object.values(users).find(u => u.acct === acct) || null;
+  }
+
+  function getLoggedInUser(){
+    const s = getSession();
+    if(!s || !s.email) return null;
+    const users = loadUsers();
+    return users[s.email] ? { user: users[s.email], email: s.email } : null;
+  }
+
+  function updateUser(email, userObj){
+    const users = loadUsers();
+    users[email] = userObj;
+    saveUsers(users);
+  }
+
+  function sendTransfer(){
+    const toAcct = $('t-to').value.trim();
+    const amount = Number($('t-amount').value);
+    const note = $('t-note').value.trim();
+    const me = getLoggedInUser();
+    if(!me){ $('t-msg').textContent='You must be logged in'; return }
+    if(!toAcct || !amount || amount <= 0){ $('t-msg').textContent='Enter valid recipient and amount'; return }
+    const fromUser = me.user;
+    if(fromUser.balance < amount){ $('t-msg').textContent='Insufficient balance'; return }
+    const toUser = findUserByAcct(toAcct);
+    if(!toUser){ $('t-msg').textContent='Recipient account not found'; return }
+    // perform transfer
+    fromUser.balance = Number((fromUser.balance - amount).toFixed(2));
+    toUser.balance = Number((toUser.balance + amount).toFixed(2));
+    updateUser(me.email, fromUser);
+    // update recipient user in storage by finding their email
+    const users = loadUsers();
+    const recipEmail = Object.keys(users).find(e => users[e].acct === toAcct);
+    if(recipEmail){ users[recipEmail] = toUser; saveUsers(users); }
+    recordTx({ from: fromUser.acct, to: toAcct, amount, note });
+    $('t-msg').textContent = 'Transfer successful';
+    renderDashboardFor(me.email);
+  }
+
+  function quickTransferToMyOtherAccount(){
+    // demo convenience: attempt to find another demo account and transfer small amount
+    const me = getLoggedInUser();
+    if(!me){ $('t-msg').textContent='Login first'; return }
+    const users = Object.values(loadUsers()).filter(u=>u.acct !== me.user.acct);
+    if(users.length===0){ $('t-msg').textContent='No other demo account exists'; return }
+    const target = users[0];
+    $('t-to').value = target.acct;
+    $('t-amount').value = '100';
+    $('t-note').value = 'Demo transfer';
+    sendTransfer();
+  }
+
+  // ---------- seed / clear / export ----------
+  async function seedDemo(){
+    const users = loadUsers();
+    // if already seeded, don't override existing users; add sample accounts
+    const demoA = { name: 'Asha Rao', email:'asha@example.com', acct: genAccountNumber(), balance: 12000 };
+    const demoB = { name: 'Raju Sharma', email:'raju@example.com', acct: genAccountNumber(), balance: 8000 };
+    // simple hashed password 'demo123' to store
+    const h = await hashText('demo123');
+    demoA.pwHash = h; demoB.pwHash = h;
+    users[demoA.email] = demoA; users[demoB.email] = demoB;
+    saveUsers(users);
+    // create a couple transactions
+    const txs = loadTxs();
+    txs.unshift({ id:'seed1', from: demoA.acct, to: demoB.acct, amount: 1500, note:'Rent share', ts: nowISO() });
+    txs.unshift({ id:'seed2', from: demoB.acct, to: demoA.acct, amount: 200, note:'Coffee', ts: nowISO() });
+    saveTxs(txs);
+    alert('Demo users created: asha@example.com / raju@example.com (password: demo123)');
+    console.log('seeded users', users);
+  }
+
+  function clearAllData(){
+    if(!confirm('This will CLEAR all demo data stored in your browser for this domain. Continue?')) return;
+    localStorage.removeItem(USR_KEY); localStorage.removeItem(TX_KEY); localStorage.removeItem(SESSION_KEY);
+    alert('Demo data cleared.');
+    swapTo('welcome');
+  }
+
+  function exportCSV(){
+    const txs = loadTxs();
+    if(txs.length===0){ alert('No transactions to export'); return }
+    const rows = [['id','ts','from','to','amount','note']];
+    for(const t of txs) rows.push([t.id, t.ts, t.from, t.to, t.amount, (t.note||'').replace(/[\n\r,]/g,' ')]);
+    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'demo_bank_transactions.csv'; document.body.appendChild(a); a.click();
+    a.remove(); URL.revokeObjectURL(url);
+  }
+
+  // eslint-disable-next-line no-unused-vars
+  function downloadStorage(){
+    const d = { users: loadUsers(), txs: loadTxs(), session: getSession() };
+    const blob = new Blob([JSON.stringify(d,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download='demo_bank_storage.json'; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---------- end of script ----------
+  </script>
+</body>
+</html>

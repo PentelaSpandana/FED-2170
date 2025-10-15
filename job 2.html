@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JobPortalX - Jobs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; }
+    header, footer { background:#34495e; color:white; padding:20px; text-align:center; }
+    nav a { color:white; text-decoration:none; margin:0 15px; font-weight:bold; }
+    .container { max-width:1000px; margin:20px auto; padding:0 20px; }
+    .search-bar { margin-bottom:30px; }
+    .search-bar input, .search-bar select { padding:10px; margin-right:10px; border:1px solid #ccc; border-radius:4px; }
+    .btn-search { padding:10px 15px; background:#27ae60; color:white; border:none; border-radius:4px; cursor:pointer; }
+    .job-list { list-style:none; padding:0; }
+    .job-list li { background:white; margin-bottom:15px; padding:20px; border-radius:5px; box-shadow:0 2px 4px rgba(0,0,0,0.1); }
+    .job-list h3 { margin:0 0 10px 0; }
+    .btn { display:inline-block; padding:8px 12px; background:#2980b9; color:white; text-decoration:none; border-radius:4px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Job Listings</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="search-bar">
+      <input type="text" placeholder="Job title or keyword">
+      <input type="text" placeholder="Location">
+      <select>
+        <option value="">Job Type</option>
+        <option value="full-time">Full-time</option>
+        <option value="part-time">Part-time</option>
+        <option value="remote">Remote</option>
+      </select>
+      <button class="btn-search">Search</button>
+    </div>
+
+    <ul class="job-list">
+      <li>
+        <h3>Frontend Developer</h3>
+        <p><strong>Company:</strong> Web Innovate Inc.</p>
+        <p><strong>Location:</strong> Hyderabad, India</p>
+        <p><strong>Type:</strong> Full-time</p>
+        <a class="btn" href="job-detail.html?job=1">Apply / Details</a>
+      </li>
+      <li>
+        <h3>Backend Engineer</h3>
+        <p><strong>Company:</strong> Tech Solutions Ltd.</p>
+        <p><strong>Location:</strong> Remote</p>
+        <p><strong>Type:</strong> Full-time</p>
+        <a class="btn" href="job-detail.html?job=2">Apply / Details</a>
+      </li>
+      <li>
+        <h3>Graphic Designer</h3>
+        <p><strong>Company:</strong> Creative Studio Co.</p>
+        <p><strong>Location:</strong> Chennai, India</p>
+        <p><strong>Type:</strong> Part-time</p>
+        <a class="btn" href="job-detail.html?job=4">Apply / Details</a>
+      </li>
+      <li>
+        <h3>UX/UI Designer</h3>
+        <p><strong>Company:</strong> Design Hub Pvt Ltd.</p>
+        <p><strong>Location:</strong> Bangalore, India</p>
+        <p><strong>Type:</strong> Remote</p>
+        <a class="btn" href="job-detail.html?job=3">Apply / Details</a>
+      </li>
+    </ul>
+  </div>
+
+  <footer>
+    &copy; 2025 JobPortalX. All rights reserved.
+  </footer>
+
+</body>
+</html>

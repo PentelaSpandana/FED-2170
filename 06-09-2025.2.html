@@ -1,0 +1,36 @@
+<!-- account.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>MyBank – Account Overview</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f7fa; color: #333; }
+    header { background: #004080; color: white; padding: 15px; text-align: center; }
+    .balance { margin: 20px auto; background: white; padding: 20px; max-width: 400px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .balance h2 { margin-bottom: 10px; }
+    .transactions { margin-top: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .transactions h3 { border-bottom: 2px solid #004080; padding-bottom: 5px; }
+    .transactions ul { list-style: none; padding: 0; }
+    .transactions li { background: white; margin: 10px 0; padding: 10px; border-radius: 4px; display: flex; justify-content: space-between; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MyBank Dashboard</h1>
+  </header>
+  <div class="balance">
+    <h2>Current Balance</h2>
+    <p style="font-size: 2em; margin: 0;">₹ 12,345.67</p>
+  </div>
+  <div class="transactions">
+    <h3>Recent Transactions</h3>
+    <ul>
+      <li><span>Deposit</span><span>₹ 5,000</span></li>
+      <li><span>Withdrawal</span><span>₹ 1,200</span></li>
+      <li><span>Transfer to Savings</span><span>₹ 2,000</span></li>
+    </ul>
+  </div>
+</body>
+</html>

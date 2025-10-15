@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Learning Platform</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; scroll-behavior: smooth; }
+    header, footer { background: #333; color: white; padding: 20px; text-align: center; }
+    nav a { margin: 0 15px; color: white; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    section { padding: 50px 20px; }
+    .hero { background: #eee; text-align: center; }
+    .courses-list, .course-detail, .contact { max-width: 1000px; margin: auto; }
+    .course-card { border: 1px solid #ccc; padding: 15px; margin: 10px; display: inline-block; width: 250px; vertical-align: top; }
+    .course-card h3 { margin: 0 0 10px 0; }
+    .btn { display: inline-block; padding: 8px 12px; background: #2b6cb0; color: white; text-decoration: none; border-radius: 4px; margin-top: 10px; }
+    .lessons-list li { margin-bottom: 5px; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom:5px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+    .btn-form { padding: 10px 15px; background: #2b6cb0; color: white; border:none; border-radius:4px; cursor:pointer; }
+    @media(max-width:768px){
+      .course-card { width: 100%; margin: 10px 0; }
+    }
+  </style>
+  <script>
+    function showCourseDetail(id) {
+      const courses = {
+        1: {title:"Intro to HTML & CSS", level:"Beginner", lessons:10, description:"Learn HTML and CSS basics."},
+        2: {title:"JavaScript Essentials", level:"Beginner", lessons:12, description:"Learn JavaScript fundamentals."},
+        3: {title:"Responsive Design", level:"Intermediate", lessons:8, description:"Responsive layout, grid, flexbox, design patterns."},
+        4: {title:"Advanced Web Project", level:"Advanced", lessons:15, description:"Advanced web development project."}
+      };
+      const course = courses[id];
+      document.getElementById('course-title').innerText = course.title;
+      document.getElementById('course-level').innerText = course.level;
+      document.getElementById('course-lessons').innerText = course.lessons;
+      document.getElementById('course-description').innerText = course.description;
+      document.getElementById('lessons-list').innerHTML = '';
+      for(let i=1; i<=course.lessons; i++){
+        let li = document.createElement('li');
+        li.innerText = `Lesson ${i} – Topic`;
+        document.getElementById('lessons-list').appendChild(li);
+      }
+      window.location.href = "#course-detail";
+    }
+    function submitForm() {
+      alert('Form submitted (demo)');
+      return false;
+    }
+  </script>
+</head>
+<body>
+
+  <header>
+    <h1>My Learning Platform</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#course-detail">Course Detail</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="hero">
+    <h2>Welcome to Learning Platform</h2>
+    <p>Learn anything, anytime, anywhere.</p>
+    <a class="btn" href="#courses">Browse Courses</a>
+  </section>
+
+  <!-- Courses Section -->
+  <section id="courses" class="courses-list">
+    <h2>Featured Courses</h2>
+    <div class="course-card">
+      <h3>Intro to HTML & CSS</h3>
+      <p>Beginner • 10 lessons</p>
+      <a class="btn" href="javascript:void(0)" onclick="showCourseDetail(1)">View Course</a>
+    </div>
+    <div class="course-card">
+      <h3>JavaScript Essentials</h3>
+      <p>Beginner • 12 lessons</p>
+      <a class="btn" href="javascript:void(0)" onclick="showCourseDetail(2)">View Course</a>
+    </div>
+    <div class="course-card">
+      <h3>Responsive Design</h3>
+      <p>Intermediate • 8 lessons</p>
+      <a class="btn" href="javascript:void(0)" onclick="showCourseDetail(3)">View Course</a>
+    </div>
+    <div class="course-card">
+      <h3>Advanced Web Project</h3>
+      <p>Advanced • 15 lessons</p>
+      <a class="btn" href="javascript:void(0)" onclick="showCourseDetail(4)">View Course</a>
+    </div>
+  </section>
+
+  <!-- Course Detail Section -->
+  <section id="course-detail" class="course-detail">
+    <h2 id="course-title">Course Title Goes Here</h2>
+    <p><strong>Level:</strong> <span id="course-level">Intermediate</span></p>
+    <p><strong>Lessons:</strong> <span id="course-lessons">8</span></p>
+    <p><strong>Description:</strong> <span id="course-description">This course will teach you responsive layout, grid, flexbox, design patterns.</span></p>
+    <div class="lessons-list">
+      <h3>Lessons</h3>
+      <ul id="lessons-list">
+        <li>Lesson 1 – Introduction</li>
+        <li>Lesson 2 – Flexbox Basics</li>
+        <li>Lesson 3 – Grid Layout</li>
+        <li>Lesson 4 – Media Queries</li>
+        <li>Lesson 5 – Project Setup</li>
+        <li>Lesson 6 – Styling Components</li>
+        <li>Lesson 7 – Responsive Design</li>
+        <li>Lesson 8 – Final Project</li>
+      </ul>
+    </div>
+    <a class="btn" href="#courses">Back to Courses</a>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form onsubmit="return submitForm();">
+      <div class="form-group">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+      <button class="btn-form" type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 My Learning Platform
+  </footer>
+
+</body>
+</html>

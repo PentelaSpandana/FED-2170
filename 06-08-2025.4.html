@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile</title>
+  <style>
+    body {
+      margin: 0; padding: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #000;
+    }
+    header {
+      background: #333;
+      color: white;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a {
+      color: white;
+      margin-left: 16px;
+      text-decoration: none;
+    }
+    .profile-container {
+      display: flex;
+      align-items: center;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 24px;
+      background: #f5f5f5;
+    }
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 14px;
+      margin-right: 40px;
+    }
+    .profile-info p {
+      margin: 8px 0;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .profile-info strong {
+      display: inline-block;
+      width: 140px;
+      font-weight: bold;
+    }
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 24px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+    .social-icons a {
+      margin: 0 8px;
+      color: #ccc;
+      text-decoration: none;
+      font-size: 20px;
+    }
+    @media(max-width: 600px) {
+      .profile-container { flex-direction: column; text-align: center; }
+      .profile-image { margin: 0 0 20px; }
+      .profile-info strong { width: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>My Profile</div>
+    <nav>
+      <a href="#">Login</a>
+      <a href="#">Signup</a>
+    </nav>
+  </header>
+
+  <div class="profile-container">
+    <div class="profile-image">Profile<br>Image</div>
+    <div class="profile-info">
+      <p><strong>Name:</strong> Sridevi</p>
+      <p><strong>Regd. No:</strong> 2200100006</p>
+      <p><strong>Department:</strong> Computer Science</p>
+      <p><strong>Email:</strong> sridevi@example.com</p>
+      <p><strong>Contact:</strong> +91‑9876543210</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 All Rights Reserved
+    <div class="social-icons">
+      <a href="#">&#xf09a;</a> <!-- Facebook -->
+      <a href="#">&#xf232;</a> <!-- WhatsApp -->
+      <a href="#">&#xf099;</a> <!-- Twitter -->
+      <a href="#">&#xf16d;</a> <!-- Instagram -->
+    </div>
+  </footer>
+
+</body>
+</html>

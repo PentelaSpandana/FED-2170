@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniERP | University Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --sidebar: #2d3047;
+            --card-bg: #ffffff;
+            --text-light: #6c757d;
+            --gradient: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Login Page Styles */
+        .login-page {
+            display: flex;
+            min-height: 100vh;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM0MzYxZWUiLz48cGF0aCBkPSJNMCw1MDBMMTAwMCw1MDBMMTAwMCw3NTBMMCw3NTBaIiBmaWxsPSIjM2YzN2M5IiBmaWxsLW9wYWNpdHk9IjAuMSIvPjxwYXRoIGQ9Ik0wLDI1MEwxMDAwLDI1MEwxMDAwLDUwMEwwLDUwMFoiIGZpbGw9IiMzZjM3YzkiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9zdmc+');
+            opacity: 0.7;
+        }
+        
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .login-left {
+            flex: 1;
+            background: var(--gradient);
+            color: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-left::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            top: -150px;
+            right: -150px;
+        }
+        
+        .login-left::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            bottom: -100px;
+            left: -100px;
+        }
+        
+        .login-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .login-logo i {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            background: white;
+            color: var(--primary);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+        
+        .login-logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .login-left h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .login-left p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .features-list {
+            list-style: none;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .features-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .features-list i {
+            margin-right: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .login-right {
+            flex: 1;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .login-form-container {
+            max-width: 400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .login-form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-form-header h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .login-form-header p {
+            color: var(--text-light);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .captcha-code {
+            flex: 1;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .refresh-captcha {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .refresh-captcha:hover {
+            background: var(--secondary);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-light);
+        }
+        
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .error-message {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+        }
+        
+        .dashboard-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-right: 30px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-right: 20px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .nav-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .action-btn:hover {
+            color: var(--primary);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .dashboard-content {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 30px 0;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .sidebar-item:hover {
+            background: #f8f9fa;
+            border-left-color: var(--primary);
+        }
+        
+        .sidebar-item.active {
+            background: rgba(67, 97, 238, 0.1);
+            border-left-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .sidebar-icon {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            background: #f5f7fb;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            color: var(--text-light);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: white;
+        }
+        
+        .stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .stat-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+        
+        .card-action {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .activity-info h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .activity-info p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+        
+        .course-list {
+            list-style: none;
+        }
+        
+        .course-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .course-item:last-child {
+            border-bottom: none;
+        }
+        
+        .course-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .course-info h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .course-info p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            border-radius: 3px;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .action-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .action-desc {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        /* Page Content Styles */
+        .page-content {
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .data-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .data-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background-color: rgba(75, 181, 67, 0.1);
+            color: var(--success);
+        }
+        
+        .badge-warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--warning);
+        }
+        
+        .badge-primary {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Footer */
+        .dashboard-footer {
+            background: white;
+            padding: 20px 30px;
+            text-align: center;
+            color: var(--text-light);
+            border-top: 1px solid #e9ecef;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-container {
+                flex-direction: column;
+                margin: 20px;
+            }
+            
+            .login-left {
+                padding: 40px 30px;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar-text {
+                display: none;
+            }
+            
+            .sidebar-item {
+                justify-content: center;
+                padding: 15px 0;
+            }
+            
+            .sidebar-icon {
+                margin-right: 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .login-container {
+                margin: 10px;
+            }
+            
+            .login-left, .login-right {
+                padding: 30px 20px;
+            }
+            
+            .main-content {
+                padding: 20px 15px;
+            }
+            
+            .header-right .user-name {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-page">
+        <div class="login-background"></div>
+        <div class="login-container">
+            <div class="login-left">
+                <div class="login-logo">
+                    <i class="fas fa-university"></i>
+                    <h1>UniERP</h1>
+                </div>
+                <h2>University Management System</h2>
+                <p>Streamline academic operations, enhance collaboration, and improve institutional efficiency with our comprehensive ERP solution.</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Student & Faculty Management</li>
+                    <li><i class="fas fa-check"></i> Course & Curriculum Planning</li>
+                    <li><i class="fas fa-check"></i> Attendance & Grade Tracking</li>
+                    <li><i class="fas fa-check"></i> Financial Management</li>
+                    <li><i class="fas fa-check"></i> Reporting & Analytics</li>
+                </ul>
+            </div>
+            <div class="login-right">
+                <div class="login-form-container">
+                    <div class="login-form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to your account</p>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label class="form-label" for="username">Username</label>
+                            <div class="input-with-icon">
+                                <input type="text" id="username" class="form-control" placeholder="Enter your username" maxlength="10">
+                                <i class="fas fa-user input-icon"></i>
+                            </div>
+                            <div class="error-message" id="username-error">Username must be exactly 10 characters with at least 4 letters, 1 number, and 1 special character</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="password">Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" id="password" class="form-control" placeholder="Enter your password">
+                                <i class="fas fa-lock input-icon"></i>
+                            </div>
+                            <div class="error-message" id="password-error">Password must be at least 6 characters</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="captcha">Enter CAPTCHA</label>
+                            <div class="captcha-container">
+                                <div class="captcha-code" id="captcha-text">A3B8</div>
+                                <button type="button" class="refresh-captcha" id="refresh-captcha">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                            <input type="text" id="captcha" class="form-control" placeholder="Enter the CAPTCHA code">
+                            <div class="error-message" id="captcha-error">CAPTCHA code is incorrect</div>
+                        </div>
+                        <button type="button" class="login-btn" id="login-btn">Sign In</button>
+                    </form>
+                    <div class="form-footer">
+                        <p>Forgot your <a href="#">password</a>? | <a href="#">Contact Support</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <div class="logo-text">UniERP</div>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active">Dashboard</li>
+                    <li class="nav-item">Students</li>
+                    <li class="nav-item">Faculty</li>
+                    <li class="nav-item">Courses</li>
+                    <li class="nav-item">Finance</li>
+                    <li class="nav-item">Reports</li>
+                </ul>
+            </div>
+            <div class="header-right">
+                <div class="header-actions">
+                    <button class="action-btn"><i class="fas fa-bell"></i></button>
+                    <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                    <button class="action-btn"><i class="fas fa-cog"></i></button>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-avatar">JD</div>
+                    <div class="user-name" id="user-name">John Doe</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <aside class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item active" data-page="dashboard-page">
+                        <i class="fas fa-home sidebar-icon"></i>
+                        <span class="sidebar-text">Dashboard</span>
+                    </li>
+                    <li class="sidebar-item" data-page="students-page">
+                        <i class="fas fa-user-graduate sidebar-icon"></i>
+                        <span class="sidebar-text">Students</span>
+                    </li>
+                    <li class="sidebar-item" data-page="faculty-page">
+                        <i class="fas fa-chalkboard-teacher sidebar-icon"></i>
+                        <span class="sidebar-text">Faculty</span>
+                    </li>
+                    <li class="sidebar-item" data-page="courses-page">
+                        <i class="fas fa-book sidebar-icon"></i>
+                        <span class="sidebar-text">Courses</span>
+                    </li>
+                    <li class="sidebar-item" data-page="schedule-page">
+                        <i class="fas fa-calendar-alt sidebar-icon"></i>
+                        <span class="sidebar-text">Schedule</span>
+                    </li>
+                    <li class="sidebar-item" data-page="finance-page">
+                        <i class="fas fa-money-bill-wave sidebar-icon"></i>
+                        <span class="sidebar-text">Finance</span>
+                    </li>
+                    <li class="sidebar-item" data-page="library-page">
+                        <i class="fas fa-book-open sidebar-icon"></i>
+                        <span class="sidebar-text">Library</span>
+                    </li>
+                    <li class="sidebar-item" data-page="reports-page">
+                        <i class="fas fa-chart-bar sidebar-icon"></i>
+                        <span class="sidebar-text">Reports</span>
+                    </li>
+                    <li class="sidebar-item" data-page="settings-page">
+                        <i class="fas fa-cogs sidebar-icon"></i>
+                        <span class="sidebar-text">Settings</span>
+                    </li>
+                </ul>
+            </aside>
+            
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page-content active">
+                    <div class="page-header">
+                        <h1 class="page-title">Welcome back, <span id="welcome-user">John</span>!</h1>
+                        <p class="page-subtitle">Here's what's happening with your university today.</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--primary);">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>2,847</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--accent);">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>184</h3>
+                                <p>Faculty Members</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--success);">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>96</h3>
+                                <p>Active Courses</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--warning);">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>94%</h3>
+                                <p>Attendance Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-grid">
+                        <div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Recent Activities</h2>
+                                    <a href="#" class="card-action">View All</a>
+                                </div>
+                                <ul class="activity-list">
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--primary);">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>New Student Registration</h4>
+                                            <p>Michael Johnson has been registered for the Spring semester</p>
+                                            <small>2 hours ago</small>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--success);">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>Assignment Submitted</h4>
+                                            <p>Mathematics assignment submitted by 92% of students</p>
+                                            <small>5 hours ago</small>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--warning);">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>Low Attendance Alert</h4>
+                                            <p>18 students have attendance below 75% in Physics</p>
+                                            <small>Yesterday</small>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Course Progress</h2>
+                                    <a href="#" class="card-action">View All</a>
+                                </div>
+                                <ul class="course-list">
+                                    <li class="course-item">
+                                        <div class="course-icon" style="background: var(--primary);">
+                                            <i class="fas fa-calculator"></i>
+                                        </div>
+                                        <div class="course-info">
+                                            <h4>Mathematics 101</h4>
+                                            <p>78% of students have completed the latest module</p>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 78%; background: var(--primary);"></div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="course-item">
+                                        <div class="course-icon" style="background: var(--accent);">
+                                            <i class="fas fa-flask"></i>
+                                        </div>
+                                        <div class="course-info">
+                                            <h4>Chemistry 201</h4>
+                                            <p>52% of students have completed the latest module</p>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 52%; background: var(--accent);"></div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="course-item">
+                                        <div class="course-icon" style="background: var(--success);">
+                                            <i class="fas fa-code"></i>
+                                        </div>
+                                        <div class="course-info">
+                                            <h4>Computer Science 301</h4>
+                                            <p>91% of students have completed the latest module</p>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 91%; background: var(--success);"></div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Quick Actions</h2>
+                                </div>
+                                <div class="quick-actions">
+                                    <div class="action-card">
+                                        <div class="action-icon" style="background: var(--primary);">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div class="action-title">Add Student</div>
+                                        <div class="action-desc">Register new student</div>
+                                    </div>
+                                    <div class="action-card">
+                                        <div class="action-icon" style="background: var(--accent);">
+                                            <i class="fas fa-book"></i>
+                                        </div>
+                                        <div class="action-title">Create Course</div>
+                                        <div class="action-desc">Set up new course</div>
+                                    </div>
+                                    <div class="action-card">
+                                        <div class="action-icon" style="background: var(--success);">
+                                            <i class="fas fa-file-invoice-dollar"></i>
+                                        </div>
+                                        <div class="action-title">Generate Invoice</div>
+                                        <div class="action-desc">Create fee invoice</div>
+                                    </div>
+                                    <div class="action-card">
+                                        <div class="action-icon" style="background: var(--warning);">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </div>
+                                        <div class="action-title">View Reports</div>
+                                        <div class="action-desc">Analytics & insights</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Upcoming Events</h2>
+                                    <a href="#" class="card-action">View Calendar</a>
+                                </div>
+                                <ul class="activity-list">
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--primary);">
+                                            <i class="fas fa-calendar-day"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>Faculty Meeting</h4>
+                                            <p>October 25, 2023 • 10:00 AM</p>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--accent);">
+                                            <i class="fas fa-graduation-cap"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>Graduation Ceremony</h4>
+                                            <p>November 15, 2023 • 2:00 PM</p>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--success);">
+                                            <i class="fas fa-microscope"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>Science Fair</h4>
+                                            <p>December 5, 2023 • 9:00 AM</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Students Page -->
+                <div id="students-page" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">Student Management</h1>
+                        <p class="page-subtitle">Manage student records, enrollment, and academic progress</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Student Records</h2>
+                            <button class="card-action">Add New Student</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Grade/Class</th>
+                                    <th>Enrollment Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>S2023001</td>
+                                    <td>John Smith</td>
+                                    <td>Grade 10A</td>
+                                    <td>2023-08-15</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td><button class="btn btn-outline">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>S2023002</td>
+                                    <td>Emily Johnson</td>
+                                    <td>Grade 11B</td>
+                                    <td>2023-08-15</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td><button class="btn btn-outline">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>S2023003</td>
+                                    <td>Michael Brown</td>
+                                    <td>Grade 9C</td>
+                                    <td>2023-08-16</td>
+                                    <td><span class="badge badge-warning">Probation</span></td>
+                                    <td><button class="btn btn-outline">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Faculty Page -->
+                <div id="faculty-page" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">Faculty Management</h1>
+                        <p class="page-subtitle">Manage faculty records, assignments, and performance</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Faculty Members</h2>
+                            <button class="card-action">Add New Faculty</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Faculty ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                    <th>Contact</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>F2023001</td>
+                                    <td>Dr. Robert Miller</td>
+                                    <td>Mathematics</td>
+                                    <td>Professor</td>
+                                    <td>robert.m@unierp.edu</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td>F2023002</td>
+                                    <td>Prof. Jennifer Lee</td>
+                                    <td>Science</td>
+                                    <td>Associate Professor</td>
+                                    <td>jennifer.l@unierp.edu</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Other pages would follow similar structure -->
+                
+            </main>
+        </div>
+        
+        <footer class="dashboard-footer">
+            <p>© 2023 UniERP - University Management System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate a random CAPTCHA
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let captcha = '';
+            for (let i = 0; i < 4; i++) {
+                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return captcha;
+        }
+        
+        // Set initial CAPTCHA
+        let currentCaptcha = generateCaptcha();
+        document.getElementById('captcha-text').textContent = currentCaptcha;
+        
+        // Refresh CAPTCHA
+        document.getElementById('refresh-captcha').addEventListener('click', function() {
+            currentCaptcha = generateCaptcha();
+            document.getElementById('captcha-text').textContent = currentCaptcha;
+        });
+        
+        // Validate username according to requirements
+        function validateUsername(username) {
+            // Check length
+            if (username.length !== 10) {
+                return "Username must be exactly 10 characters long";
+            }
+            
+            // Check for at least 4 letters
+            const letterCount = (username.match(/[a-zA-Z]/g) || []).length;
+            if (letterCount < 4) {
+                return "Username must contain at least 4 letters";
+            }
+            
+            // Check for at least 1 digit
+            const digitCount = (username.match(/\d/g) || []).length;
+            if (digitCount < 1) {
+                return "Username must contain at least 1 digit";
+            }
+            
+            // Check for at least 1 special character
+            const specialCharCount = (username.match(/[^a-zA-Z0-9]/g) || []).length;
+            if (specialCharCount < 1) {
+                return "Username must contain at least 1 special character";
+            }
+            
+            return ""; // No error
+        }
+        
+        // Validate password (simple validation for demo)
+        function validatePassword(password) {
+            if (password.length < 6) {
+                return "Password must be at least 6 characters long";
+            }
+            return ""; // No error
+        }
+        
+        // Validate CAPTCHA
+        function validateCaptcha(input) {
+            if (input !== currentCaptcha) {
+                return "CAPTCHA code is incorrect";
+            }
+            return ""; // No error
+        }
+        
+        // Show error message
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+        
+        // Hide error message
+        function hideError(elementId) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.style.display = 'none';
+        }
+        
+        // Update dashboard with username
+        function updateDashboardUsername(username) {
+            document.getElementById('welcome-user').textContent = username;
+            document.getElementById('user-name').textContent = username;
+            document.getElementById('user-avatar').textContent = username.substring(0, 2).toUpperCase();
+        }
+        
+        // Login button click handler
+        document.getElementById('login-btn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const captcha = document.getElementById('captcha').value;
+            let isValid = true;
+            
+            // Validate username
+            const usernameError = validateUsername(username);
+            if (usernameError) {
+                showError('username-error', usernameError);
+                isValid = false;
+            } else {
+                hideError('username-error');
+            }
+            
+            // Validate password
+            const passwordError = validatePassword(password);
+            if (passwordError) {
+                showError('password-error', passwordError);
+                isValid = false;
+            } else {
+                hideError('password-error');
+            }
+            
+            // Validate CAPTCHA
+            const captchaError = validateCaptcha(captcha);
+            if (captchaError) {
+                showError('captcha-error', captchaError);
+                isValid = false;
+            } else {
+                hideError('captcha-error');
+            }
+            
+            // If all valid, proceed to dashboard
+            if (isValid) {
+                document.querySelector('.login-page').style.display = 'none';
+                document.querySelector('.dashboard').style.display = 'block';
+                updateDashboardUsername(username);
+            }
+        });
+        
+        // Allow pressing Enter to submit the form
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                if (document.querySelector('.login-page').style.display !== 'none') {
+                    document.getElementById('login-btn').click();
+                }
+            }
+        });
+        
+        // Navigation functionality
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+        
+        // Add event listeners for sidebar navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            sidebarItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    sidebarItems.forEach(i => i.classList.remove('active'));
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    // Show the corresponding page
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Add event listeners for top nav
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    navItems.forEach(i => i.classList.remove('active'));
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <style>
+    body{ font-family:Arial, sans-serif; background:#fff8f8; padding:20px; }
+    h1{ color:#dc3545; }
+    table{ width:100%; border-collapse:collapse; margin-top:10px; }
+    table,th,td{ border:1px solid #ccc; }
+    th,td{ padding:8px; text-align:left; }
+    button{ margin-top:20px; padding:10px; background:#0d6efd; color:white; border:none; border-radius:5px; cursor:pointer; }
+    button:hover{ background:#0b5ed7; }
+  </style>
+</head>
+<body>
+  <h1>Welcome Admin</h1>
+  <div id="content"></div>
+  <button onclick="logout()">Logout</button>
+
+  <script>
+    const students = {
+      "student1": {
+        name: "John Doe",
+        attendance: { "Math": "90%", "Science": "85%", "English": "92%", "History": "88%" },
+        marks: {
+          "Semester 1": { Math: 80, Science: 75, English: 90, History: 78 },
+          "Semester 2": { Math: 85, Science: 82, English: 88, History: 80 }
+        },
+        qualifications: "High School Completed, Currently pursuing B.Sc Computer Science"
+      }
+    };
+
+    if(localStorage.getItem("role")!=="admin"){
+      window.location.href="index.html";
+    }
+
+    let content = "<h2>All Student Data</h2>";
+    for(let uname in students){
+      let s = students[uname];
+      content += `<h3>${s.name}</h3>`;
+      content += `<p><strong>Qualifications:</strong> ${s.qualifications}</p>`;
+
+      // Attendance
+      content += "<h4>Attendance</h4><table><tr><th>Subject</th><th>Attendance</th></tr>";
+      for(let sub in s.attendance){
+        content += `<tr><td>${sub}</td><td>${s.attendance[sub]}</td></tr>`;
+      }
+      content += "</table>";
+
+      // Marks
+      content += "<h4>Marks</h4>";
+      for(let sem in s.marks){
+        content += `<h5>${sem}</h5><table><tr><th>Subject</th><th>Marks</th></tr>`;
+        for(let sub in s.marks[sem]){
+          content += `<tr><td>${sub}</td><td>${s.marks[sem][sub]}</td></tr>`;
+        }
+        content += "</table>";
+      }
+    }
+    document.getElementById("content").innerHTML = content;
+
+    function logout(){
+      localStorage.clear();
+      window.location.href="index.html";
+    }
+  </script>
+</body>
+</html>

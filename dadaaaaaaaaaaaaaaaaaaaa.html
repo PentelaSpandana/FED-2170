@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniERP | University Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --sidebar: #2d3047;
+            --card-bg: #ffffff;
+            --text-light: #6c757d;
+            --gradient: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Login Page Styles */
+        .login-page {
+            display: flex;
+            min-height: 100vh;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM0MzYxZWUiLz48cGF0aCBkPSJNMCw1MDBMMTAwMCw1MDBMMTAwMCw3NTBMMCw3NTBaIiBmaWxsPSIjM2YzN2M5IiBmaWxsLW9wYWNpdHk9IjAuMSIvPjxwYXRoIGQ9Ik0wLDI1MEwxMDAwLDI1MEwxMDAwLDUwMEwwLDUwMFoiIGZpbGw9IiMzZjM3YzkiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9zdmc+');
+            opacity: 0.7;
+        }
+        
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .login-left {
+            flex: 1;
+            background: var(--gradient);
+            color: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-left::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            top: -150px;
+            right: -150px;
+        }
+        
+        .login-left::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            bottom: -100px;
+            left: -100px;
+        }
+        
+        .login-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .login-logo i {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            background: white;
+            color: var(--primary);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+        
+        .login-logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .login-left h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .login-left p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .features-list {
+            list-style: none;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .features-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .features-list i {
+            margin-right: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .login-right {
+            flex: 1;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .login-form-container {
+            max-width: 400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .login-form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-form-header h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .login-form-header p {
+            color: var(--text-light);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .captcha-code {
+            flex: 1;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .refresh-captcha {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .refresh-captcha:hover {
+            background: var(--secondary);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-light);
+        }
+        
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .error-message {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+        }
+        
+        .dashboard-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-right: 30px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-right: 20px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .nav-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .action-btn:hover {
+            color: var(--primary);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .dashboard-content {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 30px 0;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .sidebar-item:hover {
+            background: #f8f9fa;
+            border-left-color: var(--primary);
+        }
+        
+        .sidebar-item.active {
+            background: rgba(67, 97, 238, 0.1);
+            border-left-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .sidebar-icon {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            background: #f5f7fb;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            color: var(--text-light);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: white;
+        }
+        
+        .stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .stat-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+        
+        .card-action {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .activity-info h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .activity-info p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+        
+        .course-list {
+            list-style: none;
+        }
+        
+        .course-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .course-item:last-child {
+            border-bottom: none;
+        }
+        
+        .course-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .course-info h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .course-info p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            border-radius: 3px;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .action-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .action-desc {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        /* Page Content Styles */
+        .page-content {
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .data-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .data-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background-color: rgba(75, 181, 67, 0.1);
+            color: var(--success);
+        }
+        
+        .badge-warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--warning);
+        }
+        
+        .badge-primary {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+        
+        .badge-danger {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+        
+        .badge-info {
+            background-color: rgba(23, 162, 184, 0.1);
+            color: var(--info);
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #3d8b40;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Footer */
+        .dashboard-footer {
+            background: white;
+            padding: 20px 30px;
+            text-align: center;
+            color: var(--text-light);
+            border-top: 1px solid #e9ecef;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Confirmation Dialog */
+        .confirmation-dialog {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .dialog-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .dialog-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Schedule Calendar Styles */
+        .calendar {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .calendar th, .calendar td {
+            border: 1px solid #e9ecef;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .calendar th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .calendar td {
+            height: 100px;
+            vertical-align: top;
+        }
+        
+        .calendar-day {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .calendar-event {
+            background-color: rgba(67, 97, 238, 0.1);
+            border-left: 3px solid var(--primary);
+            padding: 5px;
+            margin-bottom: 5px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+        
+        /* Report Cards */
+        .report-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .report-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .report-card h4 {
+            margin-bottom: 10px;
+        }
+        
+        .report-card p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-container {
+                flex-direction: column;
+                margin: 20px;
+            }
+            
+            .login-left {
+                padding: 40px 30px;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar-text {
+                display: none;
+            }
+            
+            .sidebar-item {
+                justify-content: center;
+                padding: 15px 0;
+            }
+            
+            .sidebar-icon {
+                margin-right: 0;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .login-container {
+                margin: 10px;
+            }
+            
+            .login-left, .login-right {
+                padding: 30px 20px;
+            }
+            
+            .main-content {
+                padding: 20px 15px;
+            }
+            
+            .header-right .user-name {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-page">
+        <div class="login-background"></div>
+        <div class="login-container">
+            <div class="login-left">
+                <div class="login-logo">
+                    <i class="fas fa-university"></i>
+                    <h1>UniERP</h1>
+                </div>
+                <h2>University Management System</h2>
+                <p>Streamline academic operations, enhance collaboration, and improve institutional efficiency with our comprehensive ERP solution.</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Student & Faculty Management</li>
+                    <li><i class="fas fa-check"></i> Course & Curriculum Planning</li>
+                    <li><i class="fas fa-check"></i> Attendance & Grade Tracking</li>
+                    <li><i class="fas fa-check"></i> Financial Management</li>
+                    <li><i class="fas fa-check"></i> Reporting & Analytics</li>
+                </ul>
+            </div>
+            <div class="login-right">
+                <div class="login-form-container">
+                    <div class="login-form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to your account</p>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label class="form-label" for="username">Username</label>
+                            <div class="input-with-icon">
+                                <input type="text" id="username" class="form-control" placeholder="Enter your username" maxlength="10">
+                                <i class="fas fa-user input-icon"></i>
+                            </div>
+                            <div class="error-message" id="username-error">Username must be exactly 10 characters with at least 4 letters, 1 number, and 1 special character</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="password">Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" id="password" class="form-control" placeholder="Enter your password">
+                                <i class="fas fa-lock input-icon"></i>
+                            </div>
+                            <div class="error-message" id="password-error">Password must be at least 6 characters</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="captcha">Enter CAPTCHA</label>
+                            <div class="captcha-container">
+                                <div class="captcha-code" id="captcha-text">A3B8</div>
+                                <button type="button" class="refresh-captcha" id="refresh-captcha">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                            <input type="text" id="captcha" class="form-control" placeholder="Enter the CAPTCHA code">
+                            <div class="error-message" id="captcha-error">CAPTCHA code is incorrect</div>
+                        </div>
+                        <button type="button" class="login-btn" id="login-btn">Sign In</button>
+                    </form>
+                    <div class="form-footer">
+                        <p>Forgot your <a href="#">password</a>? | <a href="#">Contact Support</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <div class="logo-text">UniERP</div>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-page="dashboard-page">Dashboard</li>
+                    <li class="nav-item" data-page="students-page">Students</li>
+                    <li class="nav-item" data-page="faculty-page">Faculty</li>
+                    <li class="nav-item" data-page="courses-page">Courses</li>
+                    <li class="nav-item" data-page="schedule-page">Schedule</li>
+                    <li class="nav-item" data-page="finance-page">Finance</li>
+                    <li class="nav-item" data-page="library-page">Library</li>
+                    <li class="nav-item" data-page="reports-page">Reports</li>
+                    <li class="nav-item" data-page="settings-page">Settings</li>
+                </ul>
+            </div>
+            <div class="header-right">
+                <div class="header-actions">
+                    <button class="action-btn"><i class="fas fa-bell"></i></button>
+                    <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                    <button class="action-btn"><i class="fas fa-cog"></i></button>
+                </div>
+                <div class="user-profile" id="logout-btn">
+                    <div class="user-avatar" id="user-avatar">JD</div>
+                    <div class="user-name" id="user-name">John Doe</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <aside class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item active" data-page="dashboard-page">
+                        <i class="fas fa-home sidebar-icon"></i>
+                        <span class="sidebar-text">Dashboard</span>
+                    </li>
+                    <li class="sidebar-item" data-page="students-page">
+                        <i class="fas fa-user-graduate sidebar-icon"></i>
+                        <span class="sidebar-text">Students</span>
+                    </li>
+                    <li class="sidebar-item" data-page="faculty-page">
+                        <i class="fas fa-chalkboard-teacher sidebar-icon"></i>
+                        <span class="sidebar-text">Faculty</span>
+                    </li>
+                    <li class="sidebar-item" data-page="courses-page">
+                        <i class="fas fa-book sidebar-icon"></i>
+                        <span class="sidebar-text">Courses</span>
+                    </li>
+                    <li class="sidebar-item" data-page="schedule-page">
+                        <i class="fas fa-calendar-alt sidebar-icon"></i>
+                        <span class="sidebar-text">Schedule</span>
+                    </li>
+                    <li class="sidebar-item" data-page="finance-page">
+                        <i class="fas fa-money-bill-wave sidebar-icon"></i>
+                        <span class="sidebar-text">Finance</span>
+                    </li>
+                    <li class="sidebar-item" data-page="library-page">
+                        <i class="fas fa-book-open sidebar-icon"></i>
+                        <span class="sidebar-text">Library</span>
+                    </li>
+                    <li class="sidebar-item" data-page="reports-page">
+                        <i class="fas fa-chart-bar sidebar-icon"></i>
+                        <span class="sidebar-text">Reports</span>
+                    </li>
+                    <li class="sidebar-item" data-page="settings-page">
+                        <i class="fas fa-cogs sidebar-icon"></i>
+                        <span class="sidebar-text">Settings</span>
+                    </li>
+                </ul>
+            </aside>
+            
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page-content active">
+                    <div class="page-header">
+                        <h1 class="page-title">Welcome back, <span id="welcome-user">John</span>!</h1>
+                        <p class="page-subtitle">Here's what's happening with your university today.</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--primary);">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>2,847</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--accent);">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>184</h3>
+                                <p>Faculty Members</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--success);">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>96</h3>
+                                <p>Active Courses</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--warning);">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>94%</h3>
+                                <p>Attendance Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-grid">
+                        <div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Recent Activities</h2>
+                                    <a href="#" class="card-action">View All</a>
+                                </div>
+                                <ul class="activity-list">
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--primary);">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>New Student Registration</h4>
+                                            <p>Michael Johnson has been registered for the Spring semester</p>
+                                            <small>2 hours ago</small>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--success);">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>Assignment Submitted</h4>
+                                            <p>Mathematics assignment submitted by 92% of students</p>
+                                            <small>5 hours ago</small>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--warning);">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>Low Attendance Alert</h4>
+                                            <p>18 students have attendance below 75% in Physics</p>
+                                            <small>Yesterday</small>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Course Progress</h2>
+                                    <a href="#" class="card-action">View All</a>
+                                </div>
+                                <ul class="course-list">
+                                    <li class="course-item">
+                                        <div class="course-icon" style="background: var(--primary);">
+                                            <i class="fas fa-calculator"></i>
+                                        </div>
+                                        <div class="course-info">
+                                            <h4>Mathematics 101</h4>
+                                            <p>78% of students have completed the latest module</p>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 78%; background: var(--primary);"></div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="course-item">
+                                        <div class="course-icon" style="background: var(--accent);">
+                                            <i class="fas fa-flask"></i>
+                                        </div>
+                                        <div class="course-info">
+                                            <h4>Chemistry 201</h4>
+                                            <p>52% of students have completed the latest module</p>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 52%; background: var(--accent);"></div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="course-item">
+                                        <div class="course-icon" style="background: var(--success);">
+                                            <i class="fas fa-code"></i>
+                                        </div>
+                                        <div class="course-info">
+                                            <h4>Computer Science 301</h4>
+                                            <p>91% of students have completed the latest module</p>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 91%; background: var(--success);"></div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Quick Actions</h2>
+                                </div>
+                                <div class="quick-actions">
+                                    <div class="action-card" id="add-student-btn">
+                                        <div class="action-icon" style="background: var(--primary);">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div class="action-title">Add Student</div>
+                                        <div class="action-desc">Register new student</div>
+                                    </div>
+                                    <div class="action-card" id="add-course-btn">
+                                        <div class="action-icon" style="background: var(--accent);">
+                                            <i class="fas fa-book"></i>
+                                        </div>
+                                        <div class="action-title">Create Course</div>
+                                        <div class="action-desc">Set up new course</div>
+                                    </div>
+                                    <div class="action-card" id="generate-invoice-btn">
+                                        <div class="action-icon" style="background: var(--success);">
+                                            <i class="fas fa-file-invoice-dollar"></i>
+                                        </div>
+                                        <div class="action-title">Generate Invoice</div>
+                                        <div class="action-desc">Create fee invoice</div>
+                                    </div>
+                                    <div class="action-card" id="view-reports-btn">
+                                        <div class="action-icon" style="background: var(--warning);">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </div>
+                                        <div class="action-title">View Reports</div>
+                                        <div class="action-desc">Analytics & insights</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Upcoming Events</h2>
+                                    <a href="#" class="card-action">View Calendar</a>
+                                </div>
+                                <ul class="activity-list">
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--primary);">
+                                            <i class="fas fa-calendar-day"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>Faculty Meeting</h4>
+                                            <p>October 25, 2023 • 10:00 AM</p>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--accent);">
+                                            <i class="fas fa-graduation-cap"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>Graduation Ceremony</h4>
+                                            <p>November 15, 2023 • 2:00 PM</p>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon" style="background: var(--success);">
+                                            <i class="fas fa-microscope"></i>
+                                        </div>
+                                        <div class="activity-info">
+                                            <h4>Science Fair</h4>
+                                            <p>December 5, 2023 • 9:00 AM</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Students Page -->
+                <div id="students-page" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">Student Management</h1>
+                        <p class="page-subtitle">Manage student records, enrollment, and academic progress</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Student Records</h2>
+                            <button class="card-action" id="add-student-btn-2">Add New Student</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Grade/Class</th>
+                                    <th>Enrollment Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-table-body">
+                                <tr>
+                                    <td>S2023001</td>
+                                    <td>John Smith</td>
+                                    <td>Grade 10A</td>
+                                    <td>2023-08-15</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-student-btn" data-id="S2023001">View</button>
+                                        <button class="btn btn-warning edit-student-btn" data-id="S2023001">Edit</button>
+                                        <button class="btn btn-danger delete-student-btn" data-id="S2023001">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>S2023002</td>
+                                    <td>Emily Johnson</td>
+                                    <td>Grade 11B</td>
+                                    <td>2023-08-15</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-student-btn" data-id="S2023002">View</button>
+                                        <button class="btn btn-warning edit-student-btn" data-id="S2023002">Edit</button>
+                                        <button class="btn btn-danger delete-student-btn" data-id="S2023002">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>S2023003</td>
+                                    <td>Michael Brown</td>
+                                    <td>Grade 9C</td>
+                                    <td>2023-08-16</td>
+                                    <td><span class="badge badge-warning">Probation</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-student-btn" data-id="S2023003">View</button>
+                                        <button class="btn btn-warning edit-student-btn" data-id="S2023003">Edit</button>
+                                        <button class="btn btn-danger delete-student-btn" data-id="S2023003">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Student Statistics</h2>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: var(--primary);">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>2,847</h3>
+                                    <p>Total Students</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: var(--success);">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>2,520</h3>
+                                    <p>Active Students</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: var(--warning);">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>45</h3>
+                                    <p>On Probation</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: var(--danger);">
+                                    <i class="fas fa-user-times"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>282</h3>
+                                    <p>Inactive Students</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Page -->
+                <div id="faculty-page" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">Faculty Management</h1>
+                        <p class="page-subtitle">Manage faculty records, assignments, and performance</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Faculty Members</h2>
+                            <button class="card-action" id="add-faculty-btn">Add New Faculty</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Faculty ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                    <th>Contact</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="faculty-table-body">
+                                <tr>
+                                    <td>F2023001</td>
+                                    <td>Dr. Robert Miller</td>
+                                    <td>Mathematics</td>
+                                    <td>Professor</td>
+                                    <td>robert.m@unierp.edu</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-faculty-btn" data-id="F2023001">View</button>
+                                        <button class="btn btn-warning edit-faculty-btn" data-id="F2023001">Edit</button>
+                                        <button class="btn btn-danger delete-faculty-btn" data-id="F2023001">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>F2023002</td>
+                                    <td>Prof. Jennifer Lee</td>
+                                    <td>Science</td>
+                                    <td>Associate Professor</td>
+                                    <td>jennifer.l@unierp.edu</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-faculty-btn" data-id="F2023002">View</button>
+                                        <button class="btn btn-warning edit-faculty-btn" data-id="F2023002">Edit</button>
+                                        <button class="btn btn-danger delete-faculty-btn" data-id="F2023002">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>F2023003</td>
+                                    <td>Dr. Samuel Wilson</td>
+                                    <td>Computer Science</td>
+                                    <td>Assistant Professor</td>
+                                    <td>samuel.w@unierp.edu</td>
+                                    <td><span class="badge badge-warning">On Leave</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-faculty-btn" data-id="F2023003">View</button>
+                                        <button class="btn btn-warning edit-faculty-btn" data-id="F2023003">Edit</button>
+                                        <button class="btn btn-danger delete-faculty-btn" data-id="F2023003">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Courses Page -->
+                <div id="courses-page" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">Course Management</h1>
+                        <p class="page-subtitle">Manage course catalog, enrollment, and materials</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Course Catalog</h2>
+                            <button class="card-action" id="add-course-btn-2">Add New Course</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Department</th>
+                                    <th>Credits</th>
+                                    <th>Instructor</th>
+                                    <th>Enrolled</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="course-table-body">
+                                <tr>
+                                    <td>MATH101</td>
+                                    <td>Calculus I</td>
+                                    <td>Mathematics</td>
+                                    <td>4</td>
+                                    <td>Dr. Robert Miller</td>
+                                    <td>45/50</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-course-btn" data-id="MATH101">View</button>
+                                        <button class="btn btn-warning edit-course-btn" data-id="MATH101">Edit</button>
+                                        <button class="btn btn-danger delete-course-btn" data-id="MATH101">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PHYS201</td>
+                                    <td>Physics for Engineers</td>
+                                    <td>Science</td>
+                                    <td>3</td>
+                                    <td>Prof. Jennifer Lee</td>
+                                    <td>38/40</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-course-btn" data-id="PHYS201">View</button>
+                                        <button class="btn btn-warning edit-course-btn" data-id="PHYS201">Edit</button>
+                                        <button class="btn btn-danger delete-course-btn" data-id="PHYS201">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>COMP301</td>
+                                    <td>Data Structures</td>
+                                    <td>Computer Science</td>
+                                    <td>3</td>
+                                    <td>Dr. Samuel Wilson</td>
+                                    <td>52/60</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-course-btn" data-id="COMP301">View</button>
+                                        <button class="btn btn-warning edit-course-btn" data-id="COMP301">Edit</button>
+                                        <button class="btn btn-danger delete-course-btn" data-id="COMP301">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Schedule Page -->
+                <div id="schedule-page" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">Schedule Management</h1>
+                        <p class="page-subtitle">View and manage class schedules, rooms, and timetables</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Class Schedule - Week of October 16, 2023</h2>
+                            <button class="card-action" id="generate-schedule-btn">Generate Schedule</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Monday</th>
+                                    <th>Tuesday</th>
+                                    <th>Wednesday</th>
+                                    <th>Thursday</th>
+                                    <th>Friday</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedule-table-body">
+                                <tr>
+                                    <td>8:00 - 9:30</td>
+                                    <td>MATH101 (Room 201)</td>
+                                    <td>PHYS201 (Lab 3)</td>
+                                    <td>MATH101 (Room 201)</td>
+                                    <td>PHYS201 (Lab 3)</td>
+                                    <td>MATH101 (Room 201)</td>
+                                </tr>
+                                <tr>
+                                    <td>9:45 - 11:15</td>
+                                    <td>COMP301 (Lab 5)</td>
+                                    <td>ENGL101 (Room 105)</td>
+                                    <td>COMP301 (Lab 5)</td>
+                                    <td>ENGL101 (Room 105)</td>
+                                    <td>COMP301 (Lab 5)</td>
+                                </tr>
+                                <tr>
+                                    <td>11:30 - 1:00</td>
+                                    <td>HIST202 (Room 301)</td>
+                                    <td>CHEM102 (Lab 2)</td>
+                                    <td>HIST202 (Room 301)</td>
+                                    <td>CHEM102 (Lab 2)</td>
+                                    <td>HIST202 (Room 301)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Academic Calendar - October 2023</h2>
+                        </div>
+                        <table class="calendar">
+                            <thead>
+                                <tr>
+                                    <th>Sun</th>
+                                    <th>Mon</th>
+                                    <th>Tue</th>
+                                    <th>Wed</th>
+                                    <th>Thu</th>
+                                    <th>Fri</th>
+                                    <th>Sat</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calendar-body">
+                                <!-- Calendar will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Finance Page -->
+                <div id="finance-page" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">Financial Management</h1>
+                        <p class="page-subtitle">Manage tuition fees, payments, and financial records</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--primary);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>$1,245,680</h3>
+                                <p>Total Revenue</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--success);">
+                                <i class="fas fa-money-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>$892,450</h3>
+                                <p>Tuition Collected</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--warning);">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>$353,230</h3>
+                                <p>Pending Payments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--danger);">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>$128,560</h3>
+                                <p>Overdue Payments</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Transactions</h2>
+                            <button class="card-action" id="add-transaction-btn">Add Transaction</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Student</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-table-body">
+                                <tr>
+                                    <td>TXN2023001</td>
+                                    <td>John Smith</td>
+                                    <td>Tuition Fee</td>
+                                    <td>$1,200</td>
+                                    <td>2023-10-15</td>
+                                    <td><span class="badge badge-success">Paid</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-transaction-btn" data-id="TXN2023001">View</button>
+                                        <button class="btn btn-danger delete-transaction-btn" data-id="TXN2023001">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>TXN2023002</td>
+                                    <td>Emily Johnson</td>
+                                    <td>Library Fine</td>
+                                    <td>$25</td>
+                                    <td>2023-10-14</td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-transaction-btn" data-id="TXN2023002">View</button>
+                                        <button class="btn btn-danger delete-transaction-btn" data-id="TXN2023002">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>TXN2023003</td>
+                                    <td>Michael Brown</td>
+                                    <td>Tuition Fee</td>
+                                    <td>$1,200</td>
+                                    <td>2023-10-10</td>
+                                    <td><span class="badge badge-danger">Overdue</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-transaction-btn" data-id="TXN2023003">View</button>
+                                        <button class="btn btn-danger delete-transaction-btn" data-id="TXN2023003">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Library Page -->
+                <div id="library-page" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">Library Management</h1>
+                        <p class="page-subtitle">Manage library resources, borrowing, and inventory</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--primary);">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>25,847</h3>
+                                <p>Total Books</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--success);">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>3,452</h3>
+                                <p>Books Borrowed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--warning);">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>128</h3>
+                                <p>Overdue Books</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--accent);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>1,842</h3>
+                                <p>Active Members</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Borrowings</h2>
+                            <button class="card-action" id="add-borrowing-btn">Add Borrowing Record</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Borrow ID</th>
+                                    <th>Book Title</th>
+                                    <th>Borrower</th>
+                                    <th>Borrow Date</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="borrowing-table-body">
+                                <tr>
+                                    <td>BOR2023001</td>
+                                    <td>Introduction to Algorithms</td>
+                                    <td>John Smith</td>
+                                    <td>2023-10-01</td>
+                                    <td>2023-10-15</td>
+                                    <td><span class="badge badge-warning">Due Soon</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-borrowing-btn" data-id="BOR2023001">View</button>
+                                        <button class="btn btn-danger delete-borrowing-btn" data-id="BOR2023001">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>BOR2023002</td>
+                                    <td>Physics for Scientists</td>
+                                    <td>Emily Johnson</td>
+                                    <td>2023-09-25</td>
+                                    <td>2023-10-09</td>
+                                    <td><span class="badge badge-danger">Overdue</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-borrowing-btn" data-id="BOR2023002">View</button>
+                                        <button class="btn btn-danger delete-borrowing-btn" data-id="BOR2023002">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>BOR2023003</td>
+                                    <td>Calculus: Early Transcendentals</td>
+                                    <td>Michael Brown</td>
+                                    <td>2023-10-10</td>
+                                    <td>2023-10-24</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline view-borrowing-btn" data-id="BOR2023003">View</button>
+                                        <button class="btn btn-danger delete-borrowing-btn" data-id="BOR2023003">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Reports Page -->
+                <div id="reports-page" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">Reports & Analytics</h1>
+                        <p class="page-subtitle">Access institutional reports and performance analytics</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--primary);">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>92%</h3>
+                                <p>Overall Attendance</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--success);">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>87%</h3>
+                                <p>Pass Rate</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--accent);">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>74%</h3>
+                                <p>Course Completion</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--warning);">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>19:1</h3>
+                                <p>Student-Teacher Ratio</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Available Reports</h2>
+                        </div>
+                        <div class="report-cards">
+                            <div class="report-card">
+                                <h4>Student Performance Report</h4>
+                                <p>Detailed analysis of student grades and progress across all courses and semesters</p>
+                                <button class="btn btn-primary generate-report-btn" data-report="student-performance">Generate</button>
+                            </div>
+                            <div class="report-card">
+                                <h4>Attendance Summary</h4>
+                                <p>Monthly attendance reports by class, department, and individual student</p>
+                                <button class="btn btn-primary generate-report-btn" data-report="attendance">Generate</button>
+                            </div>
+                            <div class="report-card">
+                                <h4>Financial Report</h4>
+                                <p>Comprehensive overview of tuition, fees, expenses, and financial aid distribution</p>
+                                <button class="btn btn-primary generate-report-btn" data-report="financial">Generate</button>
+                            </div>
+                            <div class="report-card">
+                                <h4>Faculty Workload</h4>
+                                <p>Teaching assignments, course loads, and faculty utilization analysis</p>
+                                <button class="btn btn-primary generate-report-btn" data-report="faculty-workload">Generate</button>
+                            </div>
+                            <div class="report-card">
+                                <h4>Library Usage Report</h4>
+                                <p>Analysis of book circulation, popular titles, and library resource utilization</p>
+                                <button class="btn btn-primary generate-report-btn" data-report="library-usage">Generate</button>
+                            </div>
+                            <div class="report-card">
+                                <h4>Enrollment Statistics</h4>
+                                <p>Student enrollment trends by department, program, and demographic data</p>
+                                <button class="btn btn-primary generate-report-btn" data-report="enrollment">Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Settings Page -->
+                <div id="settings-page" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">System Settings</h1>
+                        <p class="page-subtitle">Configure system preferences and user management</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">General Settings</h2>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="institution-name">Institution Name</label>
+                                <input type="text" id="institution-name" class="form-control" value="UniERP University">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="academic-year">Academic Year</label>
+                                <select id="academic-year" class="form-control">
+                                    <option>2023-2024</option>
+                                    <option>2022-2023</option>
+                                    <option>2021-2022</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="grade-scale">Grade Scale</label>
+                                <select id="grade-scale" class="form-control">
+                                    <option>Percentage (0-100%)</option>
+                                    <option>Letter Grade (A-F)</option>
+                                    <option>GPA (0-4.0)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="date-format">Date Format</label>
+                                <select id="date-format" class="form-control">
+                                    <option>MM/DD/YYYY</option>
+                                    <option>DD/MM/YYYY</option>
+                                    <option>YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Save Settings</button>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">User Management</h2>
+                            <button class="card-action" id="add-user-btn">Add New User</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Full Name</th>
+                                    <th>Role</th>
+                                    <th>Last Login</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-table-body">
+                                <tr>
+                                    <td>admin</td>
+                                    <td>System Administrator</td>
+                                    <td>Administrator</td>
+                                    <td>2023-10-15 09:42</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline">Edit</button>
+                                        <button class="btn btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>jsmith</td>
+                                    <td>John Smith</td>
+                                    <td>Faculty</td>
+                                    <td>2023-10-14 14:20</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline">Edit</button>
+                                        <button class="btn btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ljohnson</td>
+                                    <td>Lisa Johnson</td>
+                                    <td>Registrar</td>
+                                    <td>2023-10-15 08:15</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline">Edit</button>
+                                        <button class="btn btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+            </main>
+        </div>
+        
+        <footer class="dashboard-footer">
+            <p>© 2023 UniERP - University Management System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Modals would be added here for add/edit/view functionality -->
+
+    <!-- Confirmation Dialog -->
+    <div id="confirmation-dialog" class="confirmation-dialog">
+        <div class="dialog-content">
+            <h3>Confirm Deletion</h3>
+            <p>Are you sure you want to delete this item? This action cannot be undone.</p>
+            <div class="dialog-buttons">
+                <button class="btn btn-outline" id="cancel-delete">Cancel</button>
+                <button class="btn btn-danger" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage for all sections
+        let students = [
+            { id: 'S2023001', name: 'John Smith', grade: 'Grade 10A', enrollmentDate: '2023-08-15', status: 'Active', email: 'john.smith@student.edu', phone: '123-456-7890', address: '123 Main St, City, State', dob: '2005-03-15' },
+            { id: 'S2023002', name: 'Emily Johnson', grade: 'Grade 11B', enrollmentDate: '2023-08-15', status: 'Active', email: 'emily.johnson@student.edu', phone: '123-456-7891', address: '456 Oak St, City, State', dob: '2004-07-22' },
+            { id: 'S2023003', name: 'Michael Brown', grade: 'Grade 9C', enrollmentDate: '2023-08-16', status: 'Probation', email: 'michael.brown@student.edu', phone: '123-456-7892', address: '789 Pine St, City, State', dob: '2006-11-05' }
+        ];
+
+        let faculty = [
+            { id: 'F2023001', name: 'Dr. Robert Miller', department: 'Mathematics', position: 'Professor', email: 'robert.m@unierp.edu', phone: '123-456-7801', qualification: 'Ph.D. in Mathematics', status: 'Active' },
+            { id: 'F2023002', name: 'Prof. Jennifer Lee', department: 'Science', position: 'Associate Professor', email: 'jennifer.l@unierp.edu', phone: '123-456-7802', qualification: 'Ph.D. in Physics', status: 'Active' },
+            { id: 'F2023003', name: 'Dr. Samuel Wilson', department: 'Computer Science', position: 'Assistant Professor', email: 'samuel.w@unierp.edu', phone: '123-456-7803', qualification: 'Ph.D. in Computer Science', status: 'On Leave' }
+        ];
+
+        let courses = [
+            { code: 'MATH101', name: 'Calculus I', department: 'Mathematics', credits: 4, instructor: 'Dr. Robert Miller', capacity: 50, enrolled: 45, description: 'Introduction to differential and integral calculus', status: 'Active' },
+            { code: 'PHYS201', name: 'Physics for Engineers', department: 'Science', credits: 3, instructor: 'Prof. Jennifer Lee', capacity: 40, enrolled: 38, description: 'Fundamental principles of physics with engineering applications', status: 'Active' },
+            { code: 'COMP301', name: 'Data Structures', department: 'Computer Science', credits: 3, instructor: 'Dr. Samuel Wilson', capacity: 60, enrolled: 52, description: 'Study of fundamental data structures and algorithms', status: 'Active' }
+        ];
+
+        let transactions = [
+            { id: 'TXN2023001', student: 'John Smith', type: 'Tuition Fee', amount: 1200, date: '2023-10-15', status: 'Paid' },
+            { id: 'TXN2023002', student: 'Emily Johnson', type: 'Library Fine', amount: 25, date: '2023-10-14', status: 'Pending' },
+            { id: 'TXN2023003', student: 'Michael Brown', type: 'Tuition Fee', amount: 1200, date: '2023-10-10', status: 'Overdue' }
+        ];
+
+        let borrowings = [
+            { id: 'BOR2023001', bookTitle: 'Introduction to Algorithms', borrower: 'John Smith', borrowDate: '2023-10-01', dueDate: '2023-10-15', status: 'Due Soon' },
+            { id: 'BOR2023002', bookTitle: 'Physics for Scientists', borrower: 'Emily Johnson', borrowDate: '2023-09-25', dueDate: '2023-10-09', status: 'Overdue' },
+            { id: 'BOR2023003', bookTitle: 'Calculus: Early Transcendentals', borrower: 'Michael Brown', borrowDate: '2023-10-10', dueDate: '2023-10-24', status: 'Active' }
+        ];
+
+        // Generate a random CAPTCHA
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let captcha = '';
+            for (let i = 0; i < 4; i++) {
+                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return captcha;
+        }
+        
+        // Set initial CAPTCHA
+        let currentCaptcha = generateCaptcha();
+        document.getElementById('captcha-text').textContent = currentCaptcha;
+        
+        // Refresh CAPTCHA
+        document.getElementById('refresh-captcha').addEventListener('click', function() {
+            currentCaptcha = generateCaptcha();
+            document.getElementById('captcha-text').textContent = currentCaptcha;
+        });
+        
+        // Validate username according to requirements
+        function validateUsername(username) {
+            // Check length
+            if (username.length !== 10) {
+                return "Username must be exactly 10 characters long";
+            }
+            
+            // Check for at least 4 letters
+            const letterCount = (username.match(/[a-zA-Z]/g) || []).length;
+            if (letterCount < 4) {
+                return "Username must contain at least 4 letters";
+            }
+            
+            // Check for at least 1 digit
+            const digitCount = (username.match(/\d/g) || []).length;
+            if (digitCount < 1) {
+                return "Username must contain at least 1 digit";
+            }
+            
+            // Check for at least 1 special character
+            const specialCharCount = (username.match(/[^a-zA-Z0-9]/g) || []).length;
+            if (specialCharCount < 1) {
+                return "Username must contain at least 1 special character";
+            }
+            
+            return ""; // No error
+        }
+        
+        // Validate password (simple validation for demo)
+        function validatePassword(password) {
+            if (password.length < 6) {
+                return "Password must be at least 6 characters long";
+            }
+            return ""; // No error
+        }
+        
+        // Validate CAPTCHA
+        function validateCaptcha(input) {
+            if (input !== currentCaptcha) {
+                return "CAPTCHA code is incorrect";
+            }
+            return ""; // No error
+        }
+        
+        // Show error message
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+        
+        // Hide error message
+        function hideError(elementId) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.style.display = 'none';
+        }
+        
+        // Update dashboard with username
+        function updateDashboardUsername(username) {
+            document.getElementById('welcome-user').textContent = username;
+            document.getElementById('user-name').textContent = username;
+            document.getElementById('user-avatar').textContent = username.substring(0, 2).toUpperCase();
+        }
+        
+        // Login button click handler
+        document.getElementById('login-btn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const captcha = document.getElementById('captcha').value;
+            let isValid = true;
+            
+            // Validate username
+            const usernameError = validateUsername(username);
+            if (usernameError) {
+                showError('username-error', usernameError);
+                isValid = false;
+            } else {
+                hideError('username-error');
+            }
+            
+            // Validate password
+            const passwordError = validatePassword(password);
+            if (passwordError) {
+                showError('password-error', passwordError);
+                isValid = false;
+            } else {
+                hideError('password-error');
+            }
+            
+            // Validate CAPTCHA
+            const captchaError = validateCaptcha(captcha);
+            if (captchaError) {
+                showError('captcha-error', captchaError);
+                isValid = false;
+            } else {
+                hideError('captcha-error');
+            }
+            
+            // If all valid, proceed to dashboard
+            if (isValid) {
+                document.querySelector('.login-page').style.display = 'none';
+                document.querySelector('.dashboard').style.display = 'block';
+                updateDashboardUsername(username);
+                
+                // Render initial data
+                renderStudents();
+                renderFaculty();
+                renderCourses();
+                renderTransactions();
+                renderBorrowings();
+                renderCalendar();
+            }
+        });
+        
+        // Allow pressing Enter to submit the form
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                if (document.querySelector('.login-page').style.display !== 'none') {
+                    document.getElementById('login-btn').click();
+                }
+            }
+        });
+        
+        // Navigation functionality
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+        
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            document.querySelector('.login-page').style.display = 'flex';
+            document.querySelector('.dashboard').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('captcha').value = '';
+            currentCaptcha = generateCaptcha();
+            document.getElementById('captcha-text').textContent = currentCaptcha;
+        });
+        
+        // Render students table
+        function renderStudents() {
+            const tableBody = document.getElementById('student-table-body');
+            tableBody.innerHTML = '';
+            
+            students.forEach(student => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.id}</td>
+                    <td>${student.name}</td>
+                    <td>${student.grade}</td>
+                    <td>${student.enrollmentDate}</td>
+                    <td><span class="badge badge-${student.status === 'Active' ? 'success' : student.status === 'Probation' ? 'warning' : 'danger'}">${student.status}</span></td>
+                    <td>
+                        <button class="btn btn-outline view-student-btn" data-id="${student.id}">View</button>
+                        <button class="btn btn-warning edit-student-btn" data-id="${student.id}">Edit</button>
+                        <button class="btn btn-danger delete-student-btn" data-id="${student.id}">Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Render faculty table
+        function renderFaculty() {
+            const tableBody = document.getElementById('faculty-table-body');
+            tableBody.innerHTML = '';
+            
+            faculty.forEach(facultyMember => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${facultyMember.id}</td>
+                    <td>${facultyMember.name}</td>
+                    <td>${facultyMember.department}</td>
+                    <td>${facultyMember.position}</td>
+                    <td>${facultyMember.email}</td>
+                    <td><span class="badge badge-${facultyMember.status === 'Active' ? 'success' : 'warning'}">${facultyMember.status}</span></td>
+                    <td>
+                        <button class="btn btn-outline view-faculty-btn" data-id="${facultyMember.id}">View</button>
+                        <button class="btn btn-warning edit-faculty-btn" data-id="${facultyMember.id}">Edit</button>
+                        <button class="btn btn-danger delete-faculty-btn" data-id="${facultyMember.id}">Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Render courses table
+        function renderCourses() {
+            const tableBody = document.getElementById('course-table-body');
+            tableBody.innerHTML = '';
+            
+            courses.forEach(course => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${course.code}</td>
+                    <td>${course.name}</td>
+                    <td>${course.department}</td>
+                    <td>${course.credits}</td>
+                    <td>${course.instructor}</td>
+                    <td>${course.enrolled}/${course.capacity}</td>
+                    <td><span class="badge badge-success">${course.status}</span></td>
+                    <td>
+                        <button class="btn btn-outline view-course-btn" data-id="${course.code}">View</button>
+                        <button class="btn btn-warning edit-course-btn" data-id="${course.code}">Edit</button>
+                        <button class="btn btn-danger delete-course-btn" data-id="${course.code}">Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Render transactions table
+        function renderTransactions() {
+            const tableBody = document.getElementById('transaction-table-body');
+            tableBody.innerHTML = '';
+            
+            transactions.forEach(transaction => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${transaction.id}</td>
+                    <td>${transaction.student}</td>
+                    <td>${transaction.type}</td>
+                    <td>$${transaction.amount}</td>
+                    <td>${transaction.date}</td>
+                    <td><span class="badge badge-${transaction.status === 'Paid' ? 'success' : transaction.status === 'Pending' ? 'warning' : 'danger'}">${transaction.status}</span></td>
+                    <td>
+                        <button class="btn btn-outline view-transaction-btn" data-id="${transaction.id}">View</button>
+                        <button class="btn btn-danger delete-transaction-btn" data-id="${transaction.id}">Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Render borrowings table
+        function renderBorrowings() {
+            const tableBody = document.getElementById('borrowing-table-body');
+            tableBody.innerHTML = '';
+            
+            borrowings.forEach(borrowing => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${borrowing.id}</td>
+                    <td>${borrowing.bookTitle}</td>
+                    <td>${borrowing.borrower}</td>
+                    <td>${borrowing.borrowDate}</td>
+                    <td>${borrowing.dueDate}</td>
+                    <td><span class="badge badge-${borrowing.status === 'Active' ? 'success' : borrowing.status === 'Due Soon' ? 'warning' : 'danger'}">${borrowing.status}</span></td>
+                    <td>
+                        <button class="btn btn-outline view-borrowing-btn" data-id="${borrowing.id}">View</button>
+                        <button class="btn btn-danger delete-borrowing-btn" data-id="${borrowing.id}">Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Render calendar
+        function renderCalendar() {
+            const calendarBody = document.getElementById('calendar-body');
+            calendarBody.innerHTML = '';
+            
+            // Sample calendar data for October 2023
+            const calendarData = [
+                { date: 1, events: ['Faculty Meeting - 10:00 AM'] },
+                { date: 5, events: ['Science Fair - All Day'] },
+                { date: 10, events: ['Mid-term Exams Begin'] },
+                { date: 15, events: ['Tuition Due Date'] },
+                { date: 20, events: ['Parent-Teacher Conference'] },
+                { date: 25, events: ['Faculty Development Workshop'] },
+                { date: 31, events: ['Halloween - No Classes'] }
+            ];
+            
+            // Generate calendar rows
+            let calendarHTML = '';
+            let dayCounter = 1;
+            
+            // October 2023 starts on Sunday (1st is Sunday)
+            for (let week = 0; week < 6; week++) {
+                calendarHTML += '<tr>';
+                for (let day = 0; day < 7; day++) {
+                    if (week === 0 && day < 1) {
+                        // Empty cells before the first day of the month
+                        calendarHTML += '<td></td>';
+                    } else if (dayCounter > 31) {
+                        // Empty cells after the last day of the month
+                        calendarHTML += '<td></td>';
+                    } else {
+                        const dayEvents = calendarData.find(d => d.date === dayCounter);
+                        calendarHTML += `
+                            <td>
+                                <div class="calendar-day">${dayCounter}</div>
+                                ${dayEvents ? dayEvents.events.map(event => `<div class="calendar-event">${event}</div>`).join('') : ''}
+                            </td>
+                        `;
+                        dayCounter++;
+                    }
+                }
+                calendarHTML += '</tr>';
+            }
+            
+            calendarBody.innerHTML = calendarHTML;
+        }
+        
+        // Add event listeners for sidebar navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            sidebarItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    sidebarItems.forEach(i => i.classList.remove('active'));
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    // Show the corresponding page
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Add event listeners for top nav
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    navItems.forEach(i => i.classList.remove('active'));
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    // Show the corresponding page
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Also update sidebar
+                    sidebarItems.forEach(sidebarItem => {
+                        sidebarItem.classList.remove('active');
+                        if (sidebarItem.getAttribute('data-page') === pageId) {
+                            sidebarItem.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Add event listeners for quick action buttons
+            document.getElementById('add-student-btn').addEventListener('click', function() {
+                showPage('students-page');
+            });
+            
+            document.getElementById('add-course-btn').addEventListener('click', function() {
+                showPage('courses-page');
+            });
+            
+            document.getElementById('generate-invoice-btn').addEventListener('click', function() {
+                showPage('finance-page');
+            });
+            
+            document.getElementById('view-reports-btn').addEventListener('click', function() {
+                showPage('reports-page');
+            });
+            
+            // Add event listeners for report generation buttons
+            document.querySelectorAll('.generate-report-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const reportType = this.getAttribute('data-report');
+                    let reportName = '';
+                    
+                    switch(reportType) {
+                        case 'student-performance':
+                            reportName = 'Student Performance Report';
+                            break;
+                        case 'attendance':
+                            reportName = 'Attendance Summary';
+                            break;
+                        case 'financial':
+                            reportName = 'Financial Report';
+                            break;
+                        case 'faculty-workload':
+                            reportName = 'Faculty Workload Report';
+                            break;
+                        case 'library-usage':
+                            reportName = 'Library Usage Report';
+                            break;
+                        case 'enrollment':
+                            reportName = 'Enrollment Statistics';
+                            break;
+                    }
+                    
+                    // Simulate report generation
+                    alert(`${reportName} is being generated...\n\nThis would typically download a PDF file.`);
+                });
+            });
+            
+            // Delete functionality
+            let itemToDelete = null;
+            let deleteType = null;
+            
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('delete-student-btn')) {
+                    const studentId = e.target.getAttribute('data-id');
+                    itemToDelete = studentId;
+                    deleteType = 'student';
+                    document.getElementById('confirmation-dialog').style.display = 'flex';
+                }
+                
+                if (e.target.classList.contains('delete-faculty-btn')) {
+                    const facultyId = e.target.getAttribute('data-id');
+                    itemToDelete = facultyId;
+                    deleteType = 'faculty';
+                    document.getElementById('confirmation-dialog').style.display = 'flex';
+                }
+                
+                if (e.target.classList.contains('delete-course-btn')) {
+                    const courseCode = e.target.getAttribute('data-id');
+                    itemToDelete = courseCode;
+                    deleteType = 'course';
+                    document.getElementById('confirmation-dialog').style.display = 'flex';
+                }
+                
+                if (e.target.classList.contains('delete-transaction-btn')) {
+                    const transactionId = e.target.getAttribute('data-id');
+                    itemToDelete = transactionId;
+                    deleteType = 'transaction';
+                    document.getElementById('confirmation-dialog').style.display = 'flex';
+                }
+                
+                if (e.target.classList.contains('delete-borrowing-btn')) {
+                    const borrowingId = e.target.getAttribute('data-id');
+                    itemToDelete = borrowingId;
+                    deleteType = 'borrowing';
+                    document.getElementById('confirmation-dialog').style.display = 'flex';
+                }
+            });
+            
+            // Confirm delete
+            document.getElementById('confirm-delete').addEventListener('click', function() {
+                if (deleteType === 'student') {
+                    students = students.filter(s => s.id !== itemToDelete);
+                    renderStudents();
+                } else if (deleteType === 'faculty') {
+                    faculty = faculty.filter(f => f.id !== itemToDelete);
+                    renderFaculty();
+                } else if (deleteType === 'course') {
+                    courses = courses.filter(c => c.code !== itemToDelete);
+                    renderCourses();
+                } else if (deleteType === 'transaction') {
+                    transactions = transactions.filter(t => t.id !== itemToDelete);
+                    renderTransactions();
+                } else if (deleteType === 'borrowing') {
+                    borrowings = borrowings.filter(b => b.id !== itemToDelete);
+                    renderBorrowings();
+                }
+                
+                document.getElementById('confirmation-dialog').style.display = 'none';
+                alert('Item deleted successfully!');
+            });
+            
+            // Cancel delete
+            document.getElementById('cancel-delete').addEventListener('click', function() {
+                document.getElementById('confirmation-dialog').style.display = 'none';
+                itemToDelete = null;
+                deleteType = null;
+            });
+        });
+    </script>
+</body>
+</html>

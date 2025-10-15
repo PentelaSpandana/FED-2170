@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyBank – Money Transfer</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fa; color: #333; }
+    header { background: #004080; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header nav a { color: #fff; margin-left: 15px; text-decoration: none; padding: 8px 12px; border-radius: 4px; }
+    header nav a:hover { background: #003060; }
+    .container { max-width: 500px; margin: 40px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; text-align: center; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+    button { width: 100%; padding: 12px; background: #004080; color: #fff; border: none; border-radius: 4px; font-size: 1em; cursor: pointer; }
+    button:hover { background: #003060; }
+    .message { margin-top: 15px; text-align: center; color: #d00; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MyBank</h1>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="logout.html">Logout</a>
+    </nav>
+  </header>
+  <div class="container">
+    <h2>Money Transfer</h2>
+    <div class="form-group">
+      <label for="recipient">Recipient Account</label>
+      <input type="text" id="recipient" placeholder="Enter account number">
+    </div>
+    <div class="form-group">
+      <label for="bank">Destination Bank</label>
+      <input type="text" id="bank" placeholder="Enter bank name">
+    </div>
+    <div class="form-group">
+      <label for="amount">Amount (₹)</label>
+      <input type="number" id="amount" placeholder="Enter amount">
+    </div>
+    <button id="sendBtn">Send Money</button>
+    <div class="message" id="msg"></div>
+  </div>
+  <script>
+    document.getElementById('sendBtn').onclick = function() {
+      const recipient = document.getElementById('recipient').value.trim();
+      const bank = document.getElementById('bank').value.trim();
+      const amount = parseFloat(document.getElementById('amount').value);
+      const msg = document.getElementById('msg');
+
+      if (!recipient || !bank || !amount || amount <= 0) {
+        msg.textContent = 'Please fill all fields correctly.';
+        return;
+      }
+
+      msg.style.color = 'green';
+      msg.textContent = `₹${amount.toFixed(2)} sent to ${recipient} at ${bank}!`;
+      setTimeout(() => location.href = 'dashboard.html', 1500);
+    };
+  </script>
+</body>
+</html>

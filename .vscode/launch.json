@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learnify — Home</title>
+  <style>
+    /* Inline CSS */
+    :root {
+      --accent: #2b6cb0;
+      --muted: #6b7280;
+      --bg: #f7fafc;
+      --card: #fff;
+      --radius: 10px;
+      --maxW: 1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { background: var(--bg); color: #111; line-height: 1.5; }
+    .container { max-width: var(--maxW); margin: 0 auto; padding: 28px; }
+    .header { background: linear-gradient(90deg, var(--card), #f1f5f9); box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-radius: 12px; padding: 18px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; gap:12px; align-items: center; }
+    .logo { width:44px; height:44px; border-radius: 8px; background: var(--accent); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; }
+    nav a { margin-left: 14px; text-decoration:none; color: var(--muted); font-weight:600; }
+    nav a.active { color: var(--accent); }
+    .hero { display:grid; grid-template-columns:1fr 420px; gap:24px; align-items:center; margin-bottom:22px; }
+    .hero .card { background: var(--card); padding:26px; border-radius: var(--radius); box-shadow:0 6px 18px rgba(15,23,42,0.06); }
+    .hero h1 { font-size:28px; margin-bottom:8px; }
+    .cta { display:inline-block; margin-top:12px; padding:10px 16px; background: var(--accent); color:#fff; border-radius:8px; text-decoration:none; font-weight:700; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:18px; }
+    .card { background: var(--card); padding:16px; border-radius:12px; box-shadow:0 6px 18px rgba(15,23,42,0.04); }
+    .course-title { font-weight:700; margin-bottom:6px; }
+    .course-meta { color: var(--muted); font-size:13px; margin-bottom:10px; }
+    .footer { margin-top:26px; padding:18px; text-align:center; color: var(--muted); }
+    .course-list .card img { width:100%; height:140px; object-fit:cover; border-radius:8px; margin-bottom:10px; }
+    .course-actions { display:flex; gap:8px; align-items:center; }
+    .btn { padding:8px 10px; border-radius:8px; text-decoration:none; font-weight:700; border: none; cursor: pointer; }
+    .btn-outline { border:1px solid #e6eef8; color: var(--accent); background: transparent; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    @media (max-width:900px) {
+      .hero { grid-template-columns:1fr; gap:14px; }
+      nav { display: none; }
+      .header { flex-direction:column; align-items:flex-start; gap:12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">L</div>
+        <div>
+          <div style="font-weight:800">Learnify</div>
+          <div style="font-size:12px; color:var(--muted)">Tiny learning platform</div>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>Learn web development — start building today</h1>
+        <p style="color:var(--muted)">Short, hands-on courses to take you from zero to deployed site.</p>
+        <a class="cta" href="courses.html">Browse courses</a>
+      </div>
+      <aside class="card">
+        <h3>Popular now</h3>
+        <div style="margin-top:12px" class="course-list"></div>
+      </aside>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom:12px">Featured courses</h2>
+      <div class="grid course-list"></div>
+    </section>
+
+    <footer class="footer">© 2025 Learnify — demo platform</footer>
+  </div>
+
+  <script>
+    // Inline JS
+    const COURSES = [
+      {id:1, title:"Intro to HTML & CSS", level:"Beginner", lessons:12, hours:6, desc:"Build static websites and learn the fundamentals."},
+      {id:2, title:"JavaScript for Beginners", level:"Beginner", lessons:18, hours:9, desc:"Learn JS fundamentals and DOM manipulation."},
+      {id:3, title:"Responsive Layouts", level:"Intermediate", lessons:10, hours:5, desc:"Create responsive sites with Flexbox & Grid."},
+      {id:4, title:"Frontend Project: Capstone", level:"Advanced", lessons:15, hours:12, desc:"Build a complete multi-page web app."}
+    ];
+
+    function renderCourseCards(containerSelector){
+      const container = document.querySelector(containerSelector);
+      if(!container) return;
+      container.innerHTML = "";
+      COURSES.forEach(c=>{
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="https://picsum.photos/seed/course${c.id}/600/300" alt="${c.title}">
+          <div class="course-title">${c.title}</div>
+          <div class="course-meta">${c.level} • ${c.lessons} lessons • ${c.hours} hrs</div>
+          <div class="course-actions">
+            <a class="btn btn-outline" href="course.html?id=${c.id}">View</a>
+            <button class="btn btn-primary" onclick="alert('Enrolled in ${c.title}!')">Enroll</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", ()=>{
+      renderCourseCards(".course-list");
+    });
+  </script>
+</body>
+</html>
+

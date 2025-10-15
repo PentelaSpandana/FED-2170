@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartBank - Digital Banking</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background: #f9fafc;
+      color: #333;
+    }
+
+    header {
+      background: #004aad;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(to right, #004aad, #0077ff);
+      color: #fff;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      background: #ffd700;
+      color: #004aad;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffcc00;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      padding: 4rem 2rem;
+      background: #fff;
+    }
+
+    .feature {
+      padding: 2rem;
+      background: #f1f5fb;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature h3 {
+      margin-bottom: 1rem;
+      color: #004aad;
+    }
+
+    .about {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: #f9fafc;
+    }
+
+    .about h2 {
+      margin-bottom: 1rem;
+      color: #004aad;
+    }
+
+    .cta {
+      background: #004aad;
+      color: #fff;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .cta h2 {
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background: #002b66;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>SmartBank</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Banking Made Simple & Secure</h2>
+    <p>Manage your money, save better, and invest smarter with SmartBank.</p>
+    <a href="#" class="btn">Open an Account</a>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature">
+      <h3>💳 Smart Payments</h3>
+      <p>Instant transfers and easy bill payments at your fingertips.</p>
+    </div>
+    <div class="feature">
+      <h3>📊 Budget Tracking</h3>
+      <p>AI-powered insights to help you manage and grow your savings.</p>
+    </div>
+    <div class="feature">
+      <h3>🛡️ Secure Banking</h3>
+      <p>Multi-layer encryption and fraud protection, always.</p>
+    </div>
+    <div class="feature">
+      <h3>🌍 24/7 Access</h3>
+      <p>Bank anytime, anywhere with our mobile-first platform.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about">
+    <h2>About Us</h2>
+    <p>At SmartBank, we believe banking should be transparent, secure, and available to everyone. 
+       Our mission is to redefine banking through technology.</p>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta">
+    <h2>Ready to redefine your banking experience?</h2>
+    <a href="#" class="btn">Join Now</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 SmartBank | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
